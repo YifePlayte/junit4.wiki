@@ -5,7 +5,7 @@ To download and install JUnit you currently have the following options.
 Download the following JARs and add them to your test classpath:
 
 * [`junit.jar`](https://search.maven.org/search?q=g:junit%20AND%20a:junit)
-* [`hamcrest-core.jar`](https://search.maven.org/search?q=g:org.hamcrest%20AND%20a:hamcrest-core)
+* [`hamcrest-core.jar`](https://search.maven.org/artifact/org.hamcrest/hamcrest-core/1.3/jar)
 
 # Maven
 

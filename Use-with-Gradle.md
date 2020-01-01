@@ -2,13 +2,13 @@
 
 Make sure these lines are in your build.gradle
 
-```groovy
+```gradle
 plugins {
-  java
+    java
 }
 
 dependencies {
-  testImplementation('junit:junit:4.13')
+    testImplementation('junit:junit:4.13')
 }
 ```
 

@@ -9,12 +9,12 @@ Download the following JARs and add them to your test classpath:
 
 # Maven
 
-Add a dependency to `junit:junit` in `test` scope.  (Note: 4.12 is the latest stable version as of the latest edit on this page.)
+Add a dependency to `junit:junit` in `test` scope.  (Note: 4.13 is the latest stable version as of the latest edit on this page.)
 
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
-      <version>4.12</version>
+      <version>4.13</version>
       <scope>test</scope>
     </dependency>
 

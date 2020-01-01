@@ -3,10 +3,12 @@
 Make sure these lines are in your build.gradle
 
 ```groovy
-apply plugin: 'java'
+plugins {
+  java
+}
 
 dependencies {
-  testCompile 'junit:junit:4.12'
+  testImplementation('junit:junit:4.13')
 }
 ```
 
@@ -14,7 +16,7 @@ dependencies {
 
 See [Gradle Java tests](http://www.gradle.org/docs/current/userguide/java_plugin.html#sec:java_test) for configuration information. In short:
 
-    ./gradle test
+    ./gradlew test
 
 # Using Hamcrest
 

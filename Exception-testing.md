@@ -28,6 +28,25 @@ public void testExceptionMessage() {
     }
 }
 ```
+
+### Using `assertThrows` Method
+
+The method `assertThrows` has been added to the `Assert` class in version 4.13. With this method you can assert that a given function call (specified, for instance, as a lambda expression or method reference) results in a particular type of exception being thrown. In addition it returns the exception that was thrown, so that further assertions can be made (e.g. to verify that the message and cause are correct). Furthermore, you can make assertions on the state of a domain object after the exception has been thrown:
+
+```java
+@Test
+public void testExceptionAndState() {
+	List<Object> list = new ArrayList<>();
+
+	IndexOutOfBoundsException thrown = Assert.assertThrows(IndexOutOfBoundsException.class,
+			() -> list.add(1, new Object()));
+	// assertions on the thrown exception
+	Assert.assertEquals("Index: 1, Size: 0", thrown.getMessage());
+	// assertions on the state of a domain object after the exception has been thrown
+	Assert.assertTrue(list.isEmpty());
+}
+```
+
 ### ExpectedException Rule
 Alternatively, use the `ExpectedException` rule. This rule lets you indicate not only what exception you are expecting, but also the exception message you are expecting:
 

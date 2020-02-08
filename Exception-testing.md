@@ -3,25 +3,44 @@ Verifying that code completes normally is important, but making sure the code be
 ```java
 new ArrayList<Object>().get(0);
 ```
-This code should throw an IndexOutOfBoundsException. The `@Test` annotation has an optional parameter "`expected`" that takes as values subclasses of `Throwable`. If we wanted to verify that `ArrayList` throws the correct exception, we would write:
+This code should throw an IndexOutOfBoundsException. There are multiple ways in JUnit to write a test to verify this behavior.
+
+### Using `assertThrows` Method
+
+The method `assertThrows` has been added to the `Assert` class in version 4.13. With this method you can assert that a given function call (specified, for instance, as a lambda expression or method reference) results in a particular type of exception being thrown. In addition it returns the exception that was thrown, so that further assertions can be made (e.g. to verify that the message and cause are correct). Furthermore, you can make assertions on the state of a domain object after the exception has been thrown:
+
 ```java
-@Test(expected = IndexOutOfBoundsException.class) 
-public void empty() { 
-     new ArrayList<Object>().get(0); 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
+
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.Test;
+
+@Test
+public void testExceptionAndState() {
+	List<Object> list = new ArrayList<>();
+
+	IndexOutOfBoundsException thrown = assertThrows(IndexOutOfBoundsException.class,
+			() -> list.add(1, new Object()));
+
+	// assertions on the thrown exception
+	assertEquals("Index: 1, Size: 0", thrown.getMessage());
+	// assertions on the state of a domain object after the exception has been thrown
+	assertTrue(list.isEmpty());
 }
 ```
-The `expected` parameter should be used with care. The above test will pass if *any* code in the method throws `IndexOutOfBoundsException`. For longer tests, it's recommended to use the `ExpectedException` rule, which is described below.
-
-## Deeper Testing of the Exception
-The above approach is useful for simple cases, but it has its limits. For example, you can't test the value of the message in the exception, or the state of a domain object after the exception has been thrown.  
 
 ### Try/Catch Idiom
-To address this you can use the try/catch idiom which prevailed in JUnit 3.x:
+If you project is not yet using JUnit 4.13 or your code base does not support lambdas, you can use the try/catch idiom which prevailed in JUnit 3.x:
 ```java
 @Test
 public void testExceptionMessage() {
+    List<Object> list = new ArrayList<>();
+    
     try {
-        new ArrayList<Object>().get(0);
+        list.get(0);
         fail("Expected an IndexOutOfBoundsException to be thrown");
     } catch (IndexOutOfBoundsException anIndexOutOfBoundsException) {
         assertThat(anIndexOutOfBoundsException.getMessage(), is("Index: 0, Size: 0"));
@@ -29,26 +48,24 @@ public void testExceptionMessage() {
 }
 ```
 
-### Using `assertThrows` Method
+Be aware that `fail()` throws an `AssertionError`, so you cannot use the above idiom to verify that a method call should throw an `AssertionError`.
 
-The method `assertThrows` has been added to the `Assert` class in version 4.13. With this method you can assert that a given function call (specified, for instance, as a lambda expression or method reference) results in a particular type of exception being thrown. In addition it returns the exception that was thrown, so that further assertions can be made (e.g. to verify that the message and cause are correct). Furthermore, you can make assertions on the state of a domain object after the exception has been thrown:
+## Specifying the expected annotation via the `@Test` annotation.
 
+The `@Test` annotation has an optional parameter "`expected`" that takes as values subclasses of `Throwable`. If we wanted to verify that `ArrayList` throws the correct exception, we could write:
 ```java
-@Test
-public void testExceptionAndState() {
-	List<Object> list = new ArrayList<>();
-
-	IndexOutOfBoundsException thrown = Assert.assertThrows(IndexOutOfBoundsException.class,
-			() -> list.add(1, new Object()));
-	// assertions on the thrown exception
-	Assert.assertEquals("Index: 1, Size: 0", thrown.getMessage());
-	// assertions on the state of a domain object after the exception has been thrown
-	Assert.assertTrue(list.isEmpty());
+@Test(expected = IndexOutOfBoundsException.class) 
+public void empty() { 
+     new ArrayList<Object>().get(0); 
 }
 ```
+The `expected` parameter should be used with care. The above test will pass if *any* code in the method throws `IndexOutOfBoundsException`. Using the method you also cannot test the value of the message in the exception, or the state of a domain object after the exception has been thrown.  
+
+For these reasons, the previous approaches are recommended.
 
 ### ExpectedException Rule
-Alternatively, you can still use the `ExpectedException` rule which is now deprecated. This rule lets you indicate not only what exception you are expecting, but also the exception message you are expecting:
+
+Another way to test exceptions is the `ExpectedException` rule, but that approach has been deprecated in JUnit 4.13. This rule let you indicate not only what exception you are expecting, but also the exception message you are expecting:
 
 ```java    
 @Rule
@@ -107,3 +124,5 @@ public class TestExy {
 
 ```
 For an expanded discussion of the `ExpectedException` rule, see this [blog post](http://baddotrobot.com/blog/2012/03/27/expecting-exception-with-junit-rule/index.html).
+
+Do note that when the test calls the method under test that throws the exception, no code in the test after the method will execute (because the method under test is throwing the exception). This can lead to confusion, which is one of the reasons why `ExpectedException.none()` is deprecated.

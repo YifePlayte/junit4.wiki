@@ -20,15 +20,16 @@ import org.junit.Test;
 
 @Test
 public void testExceptionAndState() {
-	List<Object> list = new ArrayList<>();
+  List<Object> list = new ArrayList<>();
 
-	IndexOutOfBoundsException thrown = assertThrows(IndexOutOfBoundsException.class,
-			() -> list.add(1, new Object()));
+  IndexOutOfBoundsException thrown = assertThrows(
+      IndexOutOfBoundsException.class,
+      () -> list.add(1, new Object()));
 
-	// assertions on the thrown exception
-	assertEquals("Index: 1, Size: 0", thrown.getMessage());
-	// assertions on the state of a domain object after the exception has been thrown
-	assertTrue(list.isEmpty());
+  // assertions on the thrown exception
+  assertEquals("Index: 1, Size: 0", thrown.getMessage());
+  // assertions on the state of a domain object after the exception has been thrown
+  assertTrue(list.isEmpty());
 }
 ```
 
@@ -37,14 +38,14 @@ If you project is not yet using JUnit 4.13 or your code base does not support la
 ```java
 @Test
 public void testExceptionMessage() {
-    List<Object> list = new ArrayList<>();
+  List<Object> list = new ArrayList<>();
     
-    try {
-        list.get(0);
-        fail("Expected an IndexOutOfBoundsException to be thrown");
-    } catch (IndexOutOfBoundsException anIndexOutOfBoundsException) {
-        assertThat(anIndexOutOfBoundsException.getMessage(), is("Index: 0, Size: 0"));
-    }
+  try {
+    list.get(0);
+    fail("Expected an IndexOutOfBoundsException to be thrown");
+  } catch (IndexOutOfBoundsException anIndexOutOfBoundsException) {
+    assertThat(anIndexOutOfBoundsException.getMessage(), is("Index: 0, Size: 0"));
+  }
 }
 ```
 
@@ -56,7 +57,7 @@ The `@Test` annotation has an optional parameter "`expected`" that takes as valu
 ```java
 @Test(expected = IndexOutOfBoundsException.class) 
 public void empty() { 
-     new ArrayList<Object>().get(0); 
+  new ArrayList<Object>().get(0); 
 }
 ```
 The `expected` parameter should be used with care. The above test will pass if *any* code in the method throws `IndexOutOfBoundsException`. Using the method you also cannot test the value of the message in the exception, or the state of a domain object after the exception has been thrown.  
@@ -73,11 +74,11 @@ public ExpectedException thrown = ExpectedException.none();
 
 @Test
 public void shouldTestExceptionMessage() throws IndexOutOfBoundsException {
-    List<Object> list = new ArrayList<Object>();
+  List<Object> list = new ArrayList<Object>();
  
-    thrown.expect(IndexOutOfBoundsException.class);
-    thrown.expectMessage("Index: 0, Size: 0");
-    list.get(0); // execution will never get past this line
+  thrown.expect(IndexOutOfBoundsException.class);
+  thrown.expectMessage("Index: 0, Size: 0");
+  list.get(0); // execution will never get past this line
 }
 ``` 
 The expectMessage also lets you use Matchers, which gives you a bit more flexibility in your tests. An example:
@@ -102,24 +103,24 @@ import org.junit.Test;
 import org.junit.rules.ExpectedException;
 
 public class TestExy {
-    @Rule
-    public ExpectedException thrown = ExpectedException.none();
+  @Rule
+  public ExpectedException thrown = ExpectedException.none();
 
-    @Test
-    public void shouldThrow() {
-        TestThing testThing = new TestThing();
-        thrown.expect(NotFoundException.class);
-        thrown.expectMessage(startsWith("some Message"));
-        thrown.expect(hasProperty("response", hasProperty("status", is(404))));
-        testThing.chuck();
-    }
+  @Test
+  public void shouldThrow() {
+    TestThing testThing = new TestThing();
+    thrown.expect(NotFoundException.class);
+    thrown.expectMessage(startsWith("some Message"));
+    thrown.expect(hasProperty("response", hasProperty("status", is(404))));
+    testThing.chuck();
+  }
 
-    private class TestThing {
-        public void chuck() {
-            Response response = Response.status(Status.NOT_FOUND).entity("Resource not found").build();
-            throw new NotFoundException("some Message", response);
-        }
+  private class TestThing {
+    public void chuck() {
+      Response response = Response.status(Status.NOT_FOUND).entity("Resource not found").build();
+      throw new NotFoundException("some Message", response);
     }
+  }
 }
 
 ```

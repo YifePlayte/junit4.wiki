@@ -1,4 +1,4 @@
-The basic steps for creating a pull request are explained in [CONTRIBUTING.md](https://github.com/junit-team/junit/blob/master/CONTRIBUTING.md). This page helps you with the more difficult parts of pull requests.
+The basic steps for creating a pull request are explained in [CONTRIBUTING.md](https://github.com/junit-team/junit4/blob/HEAD/CONTRIBUTING.md). This page helps you with the more difficult parts of pull requests.
 
 ## Merging from master
 

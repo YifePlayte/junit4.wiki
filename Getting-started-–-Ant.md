@@ -2,7 +2,7 @@ This small example shows you how to write and run a unit test with [Ant](http://
 
 ## Preparation
 
-Create a new folder `junit-example` and a sub-folder `lib`. Download the current [JUnit](https://github.com/junit-team/junit/releases/download/r4.12/junit-4.12.jar) and [Hamcrest](http://search.maven.org/remotecontent?filepath=org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar) into the sub-folder `lib`. 
+Create a new folder `junit-example` and a sub-folder `lib`. Download the current [JUnit](https://github.com/junit-team/junit4/releases/download/r4.12/junit-4.12.jar) and [Hamcrest](http://search.maven.org/remotecontent?filepath=org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar) into the sub-folder `lib`. 
 
 ## Build file
 

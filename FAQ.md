@@ -141,7 +141,7 @@ Last modified on February 20, 2006
 
 7. **How is JUnit licensed?**
 
-    JUnit is [Open Source Software](http://www.opensource.org/), released under the [Eclipse Public License Version 1.0](http://opensource.org/licenses/eclipse-1.0.html) and hosted on [GitHub](https://github.com/junit-team/junit/).
+    JUnit is [Open Source Software](http://www.opensource.org/), released under the [Eclipse Public License Version 1.0](http://opensource.org/licenses/eclipse-1.0.html) and hosted on [GitHub](https://github.com/junit-team/junit4/).
 
 8. **What awards has JUnit won?**
 
@@ -155,11 +155,11 @@ Last modified on February 20, 2006
 
 1. **Where do I download JUnit?**
 
-    The latest version of JUnit is available on SourceForge. (Old link: <http://sourceforge.net/project/showfiles.php?group_id=15278>) (Needs link: <https://github.com/junit-team/junit/wiki/Download-and-Install>)
+    The latest version of JUnit is available on SourceForge. (Old link: <http://sourceforge.net/project/showfiles.php?group_id=15278>) (Needs link: <https://github.com/junit-team/junit4/wiki/Download-and-Install>)
 
 2. **How do I install JUnit?**
 
-        First, _download_(needs link: <https://github.com/junit-team/junit/wiki/Download-and-Install>) the latest version of JUnit, referred to below as 'junit.zip'.
+        First, _download_(needs link: <https://github.com/junit-team/junit4/wiki/Download-and-Install>) the latest version of JUnit, referred to below as 'junit.zip'.
 
         Then install JUnit on your platform of choice:
 

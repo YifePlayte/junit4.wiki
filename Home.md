@@ -2,12 +2,12 @@ Welcome to the JUnit wiki!
 * [[Download and Install]]
 * [[Getting Started]]
 * Release Notes
-  * [4.13](https://github.com/junit-team/junit/blob/master/doc/ReleaseNotes4.13.md)
-  * [4.12](https://github.com/junit-team/junit/blob/master/doc/ReleaseNotes4.12.md)
-  * [4.11](https://github.com/junit-team/junit/blob/master/doc/ReleaseNotes4.11.md)
-  * [4.10](https://github.com/junit-team/junit/blob/master/doc/ReleaseNotes4.10.md)
-  * [4.9.1](https://github.com/junit-team/junit/blob/master/doc/ReleaseNotes4.9.1.md)
-  * [4.9](https://github.com/junit-team/junit/blob/master/doc/ReleaseNotes4.9.md)
+  * [4.13](https://github.com/junit-team/junit4/blob/HEAD/doc/ReleaseNotes4.13.md)
+  * [4.12](https://github.com/junit-team/junit4/blob/HEAD/doc/ReleaseNotes4.12.md)
+  * [4.11](https://github.com/junit-team/junit4/blob/HEAD/doc/ReleaseNotes4.11.md)
+  * [4.10](https://github.com/junit-team/junit4/blob/HEAD/doc/ReleaseNotes4.10.md)
+  * [4.9.1](https://github.com/junit-team/junit4/blob/HEAD/doc/ReleaseNotes4.9.1.md)
+  * [4.9](https://github.com/junit-team/junit4/blob/HEAD/doc/ReleaseNotes4.9.md)
 * [[Maintainer Documentation]]
 * [[Deprecation Policy]]
 * [[I want to help!]]

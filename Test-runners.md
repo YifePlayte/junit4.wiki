@@ -19,7 +19,7 @@ This usage is documented further here: http://junit.org/javadoc/latest/org/junit
             return new JUnit4TestAdapter('YourJUnit4TestClass'.class);
       }
 ```
-Caveat: See [#1189](https://github.com/junit-team/junit/issues/1189) for issues with including a JUnit-4-style suite that contains a JUnit-3-style suite.
+Caveat: See [#1189](https://github.com/junit-team/junit4/issues/1189) for issues with including a JUnit-4-style suite that contains a JUnit-3-style suite.
 
 ## @RunWith annotation
 When a class is annotated with `@RunWith` or extends a class annotated with `@RunWith`, JUnit will invoke the class it references to run the tests in that class instead of the runner built into JUnit.

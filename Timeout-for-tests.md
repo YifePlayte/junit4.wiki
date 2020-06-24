@@ -13,7 +13,7 @@ public void testWithTimeout() {
 This is implemented by running the test method in a separate thread. If the test runs longer than the allotted timeout, the test will fail and JUnit will interrupt the thread running the test. If a test times out while executing an interruptible operation, the thread running the test will exit (if the test is in an infinite loop, the thread running the test will run forever, while other tests continue to execute).
 
 ### Timeout Rule (applies to all test cases in the test class)
-The Timeout Rule applies the same timeout to all test methods in a class, and will [currently](https://github.com/junit-team/junit/issues/1126) execute in addition to any timeout specified by the `timeout` parameter on an individual Test annotation.:
+The Timeout Rule applies the same timeout to all test methods in a class, and will [currently](https://github.com/junit-team/junit4/issues/1126) execute in addition to any timeout specified by the `timeout` parameter on an individual Test annotation.:
 
 ```java
 import org.junit.Rule;

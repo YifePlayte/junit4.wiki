@@ -98,7 +98,7 @@ public class Fibonacci {
 }
 ```
 
-This currently only works for public fields (see https://github.com/junit-team/junit/pull/737).
+This currently only works for public fields (see https://github.com/junit-team/junit4/pull/737).
 
 ## Tests with single parameter
 

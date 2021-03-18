@@ -19,6 +19,7 @@ Some popular third party implementations of runners for use with `@RunWith` incl
   - [junit-dataprovider](https://github.com/TNG/junit-dataprovider/wiki) – A [TestNG](http://testng.org/doc/index.html) like dataprovider (see [here](http://testng.org/doc/documentation-main.html#parameters-dataproviders)) runner for [JUnit](https://github.com/junit-team/junit4).
   - [JUnitParams](https://github.com/Pragmatists/JUnitParams) - an alternative to JUnit's `Parameterized` runner, which support test data on a per method basis
   - [ParameterizedSuite](https://github.com/PeterWippermann/parameterized-suite) - Allows to define parameters for test suites.
+  - [TestParameterInjector](https://github.com/google/TestParameterInjector) - A simple yet powerful parameterized test runner developed by Google
 - [HookInstallingRunner](https://github.com/Nordstrom/JUnit-Foundation/blob/master/src/main/java/com/nordstrom/automation/junit/HookInstallingRunner.java) - This JUnit test runner implements four significant features:
   - Invocation hooks for test and configuration methods
   - Test method timeout management

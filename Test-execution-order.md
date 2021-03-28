@@ -12,6 +12,30 @@ The parameter to `@OrderWith` is an instance of `Ordering.Factory`. JUnit provid
 
 The `@OrderWith` annotation works with any runner that implements `Orderable`. The `ParentRunner` abstract class was been retrofitted to implement `Orderable` so the runners provided by JUnit support `@OrderWith`, and many third-party runners will support it.
 
+### Example
+```java
+import org.junit.Test;
+import org.junit.runner.OrderWith;
+import org.junit.runner.manipulation.Alphanumeric;
+
+@OrderWith(Alphanumeric.class)
+public class TestMethodOrder {
+
+    @Test
+    public void testA() {
+        System.out.println("first");
+    }
+    @Test
+    public void testB() {
+        System.out.println("second");
+    }
+    @Test
+    public void testC() {
+        System.out.println("third");
+    }
+}
+```
+Above code will execute the test methods in the order of their names, sorted in ascending order.
 
 ## FixMethodOrder annotation
 
@@ -46,4 +70,4 @@ public class TestMethodOrder {
     }
 }
 ```
-Above code will execute the test methods in the order of their names, sorted in ascending order
+Above code will execute the test methods in the order of their names, sorted in ascending order.

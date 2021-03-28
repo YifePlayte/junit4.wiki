@@ -21,7 +21,7 @@ From version 4.11, you can change the test execution order simply annotate your 
 
 If you do no specify either `@FixMethodOrder` or `@OrderWith`, the default ordering is equivalent to `@FixMethodOrder(MethodSorters.DEFAULT)`
 
-## Example
+### Example
 ```java
 import org.junit.FixMethodOrder;
 import org.junit.Test;

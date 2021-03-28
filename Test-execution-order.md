@@ -6,9 +6,9 @@ From version 4.11, JUnit will by default use a deterministic, but not predictabl
 
 ## OrderWith annotation
 
-From version 4.13, to can specify a different method execution order via the `@OrderWith` annotation. For instance, to run the test methods in alphanumeric order, you can annotate the test with `@OrderWith(AlphanumericOrdering.class)`.
+From version 4.13, to can specify a different method execution order via the [`@OrderWith` annotation](https://junit.org/junit4/javadoc/latest/org/junit/runner/OrderWith.html). See the example below.
 
-The parameter to `@OrderWith` is an instance of `Ordering.Factory`. JUnit provides implementations of `Ordering.Factory` in `org.junit.tests.manipulation`. Users can create their own instances of `Ordering.Factory` to provide alternative algorithms for ordering tests. Implementations of `Ordering.Factory` should have a public no-arg constructor. The `Ordering` class provides some static methods that simplify creation of `Ordering` instances.
+The parameter to `@OrderWith` is an instance of `Ordering.Factory`. JUnit provides implementations of `Ordering.Factory` in `org.junit.tests.manipulation`. Users can create their own instances of [`Ordering.Factory`](https://junit.org/junit4/javadoc/latest/org/junit/runner/manipulation/Ordering.Factory.html) to provide [`Ordering`](https://junit.org/junit4/javadoc/latest/org/junit/runner/manipulation/Ordering.html) implementations that reorder tests. Implementations of `Ordering.Factory` should have a public constructor that takes in a `Ordering.Context` (see [the Alphanumeric source code](https://github.com/junit-team/junit4/blob/main/src/main/java/org/junit/runner/manipulation/Alphanumeric.java) for an example). The `Ordering` class provides some static methods that simplify creation of `Ordering` instances.
 
 The `@OrderWith` annotation works with any runner that implements `Orderable`. The `ParentRunner` abstract class was been retrofitted to implement `Orderable` so the runners provided by JUnit support `@OrderWith`, and many third-party runners will support it.
 

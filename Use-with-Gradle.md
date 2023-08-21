@@ -1,6 +1,6 @@
-# Gradle Dependency
+# Gradle 依赖配置
 
-Make sure these lines are in your build.gradle
+请确保以下内容包含在您的 build.gradle 文件中：
 
 ```gradle
 plugins {
@@ -12,21 +12,21 @@ dependencies {
 }
 ```
 
-# Execution
+# 执行测试
 
-See [Gradle Java tests](http://www.gradle.org/docs/current/userguide/java_plugin.html#sec:java_test) for configuration information. In short:
+有关配置信息，请参阅[Gradle Java 测试](http://www.gradle.org/docs/current/userguide/java_plugin.html#sec:java_test)。简而言之：
 
     ./gradlew test
 
-# Using Hamcrest
+# 使用 Hamcrest
 
-## JUnit 4.11 and later
+## JUnit 4.11 及更高版本
 
-There is nothing extra that needs to be done in order to use a specific artifact of Hamcrest. In the past, there were two JUnit Maven artifacts: `junit:junit` and `junit:junit-dep`, where the latter version did not include a bundled copy of `org.hamcrest:hamcrest-core` and instead declared a transitive dependency on Hamcrest. In order to be more Maven-like, starting in version 4.11, there is only the `junit:junit` artifact which uses a transitive dependency on `hamcrest-core`.
+为了使用特定版本的 Hamcrest，不需要额外的步骤。过去有两个 JUnit 的 Maven 构件：`junit:junit` 和 `junit:junit-dep`，后者不包括捆绑的 `org.hamcrest:hamcrest-core` 副本，而是声明了对 Hamcrest 的传递性依赖。为了更像 Maven，从 4.11 版本开始，只有 `junit:junit` 构件，它使用对 `hamcrest-core` 的传递性依赖。
 
-## JUnit 4.10 and earlier
+## JUnit 4.10 及更早版本
 
-Instead of using `junit:junit` as your test dependency, you should use `junit:junit-dep` along with specifying a particular Hamcrest library dependency beforehand. For example:
+而不是使用 `junit:junit` 作为测试依赖，您应该使用 `junit:junit-dep`，并在之前指定特定的 Hamcrest 库依赖。例如：
 
 ```groovy
 dependencies {

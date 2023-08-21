@@ -1,8 +1,7 @@
-The custom runner `Parameterized` implements parameterized tests. When running a parameterized test class, instances are created for the cross-product of the test methods and the test data elements.
+自定义运行器 `Parameterized` 实现了参数化测试。当运行一个参数化测试类时，会为测试方法和测试数据元素的笛卡尔积创建实例。
 
-For example, to test a Fibonacci function, write:
+例如，要测试一个斐波那契函数，可以这样写：
 ```java
-
 import static org.junit.Assert.assertEquals;
 
 import java.util.Arrays;
@@ -53,12 +52,12 @@ public class Fibonacci {
     }
 }
 ```
-	 
-Each instance of FibonacciTest will be constructed using the two-argument constructor and the data values in the `@Parameters` method.
 
-## Using @Parameter for Field injection instead of Constructor
+每个 FibonacciTest 的实例将使用两个参数构造函数和 `@Parameters` 方法中的数据值创建。
 
-It is also possible to inject data values directly into fields without needing a constructor using the @Parameter annotation, like so:
+## 使用 @Parameter 进行字段注入，而不是构造函数
+
+还可以使用 `@Parameter` 注解，将数据值直接注入字段中，而无需使用构造函数，示例如下：
 
 ```java
 import static org.junit.Assert.assertEquals;
@@ -81,7 +80,7 @@ public class FibonacciTest {
            });
     }
 
-    @Parameter // first data value (0) is default
+    @Parameter // 第一个数据值（0）是默认值
     public /* NOT private */ int fInput;
 
     @Parameter(1)
@@ -98,13 +97,13 @@ public class Fibonacci {
 }
 ```
 
-This currently only works for public fields (see https://github.com/junit-team/junit4/pull/737).
+目前，这仅适用于公共字段（参见 https://github.com/junit-team/junit4/pull/737）。
 
-## Tests with single parameter
+## 单一参数的测试
 
-(Since 4.12-beta-3)
+（从 4.12-beta-3 版本开始）
 
-If your test needs a single parameter only, you don't have to wrap it with an array. Instead you can provide an Iterable or an array of objects.
+如果您的测试只需要一个参数，您无需将其包装在数组中。您可以提供 Iterable 或对象数组。
 
 ```java
 @Parameters
@@ -113,7 +112,7 @@ public static Iterable<? extends Object> data() {
 }
 ```
 
-or
+或者
 
 ```java
 @Parameters
@@ -122,14 +121,14 @@ public static Object[] data() {
 }
 ```
 
-## Identify Individual test cases
+## 标识单独的测试用例
 
-In order to easily identify the individual test cases in a Parameterized test, you may provide a name using the @Parameters annotation. This name is allowed to contain placeholders that are replaced at runtime:
+为了方便地在参数化测试中标识出单独的测试用例，您可以使用 `@Parameters` 注解提供一个名称。这个名称可以包含在运行时替换的占位符：
 
-- `{index}`: the current parameter index
-- `{0}, {1}, …`: the first, second, and so on, parameter value. NOTE: single quotes `'` should be escaped as two single quotes `''`.
+- `{index}`: 当前参数索引
+- `{0}, {1}, …`: 第一个、第二个等参数值。注意：单引号 `'` 需要转义为两个单引号 `''`。
 
-## Example
+## 示例
 ```java
 import static org.junit.Assert.assertEquals;
 
@@ -169,14 +168,14 @@ public class Fibonacci {
 }
 ```
 
-In the example given above, the Parameterized runner creates names like [3: fib(3)=2]. If you don't specify a name, the current parameter index will be used by default.
+在上面的示例中，Parameterized 运行器会创建像 [3: fib(3)=2] 这样的名称。如果不指定名称，将默认使用当前参数索引。
 
-## IDE Bug (Eclipse)
-If using the `name` annotation param and one of the inputs has a rounded bracket, e.g. `@Parameters(name = "test({index})")`, then the name gets truncated in Eclipse versions prior to 4.4 (Luna). See https://bugs.eclipse.org/bugs/show_bug.cgi?id=102512.
+## IDE Bug（Eclipse）
+如果使用 `name` 注解参数，并且其中一个输入包含圆括号，例如 `@Parameters(name = "test({index})")`，那么在 4.4 版本（Luna）之前的 Eclipse 版本中，名称会被截断。参见 https://bugs.eclipse.org/bugs/show_bug.cgi?id=102512。
 
-Before the Mars M4 release Eclipse wasn't able to run individual test subtrees, such as the ones create by the Parameterized runner.
-See http://blog.moritz.eysholdt.de/2014/11/new-eclipse-junit-feature-run-subtrees.html and https://bugs.eclipse.org/bugs/show_bug.cgi?id=443498.
+在 Mars M4 版本之前，Eclipse 无法运行单独的测试子树，比如 Parameterized 运行器创建的子树。
+参见 http://blog.moritz.eysholdt.de/2014/11/new-eclipse-junit-feature-run-subtrees.html 和 https://bugs.eclipse.org/bugs/show_bug.cgi?id=443498。
 
-## See also
-* As an alternative to parameterized tests you can also use the plugin [JUnitParams](https://github.com/Pragmatists/JUnitParams)
-* If you want to define the parameters for your tests at the tests' `Suite`, you can use the `ParameterizedSuite` runner that is available in [a separate library](https://github.com/PeterWippermann/parameterized-suite).
+## 另请参阅
+* 作为参数化测试的替代方案，您还可以使用插件 [JUnitParams](https://github.com/Pragmatists/JUnitParams)
+* 如果想要在测试套件的 `Suite` 中为测试定义参数，可以使用 [ParameterizedSuite](https://github.com/PeterWippermann/parameterized-suite) 中可用的 `ParameterizedSuite` 运行器。

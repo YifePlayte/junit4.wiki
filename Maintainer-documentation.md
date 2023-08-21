@@ -1,4 +1,4 @@
-Documentation for maintainers of JUnit
+JUnit 维护人员的文档
 
-* [Contributing](https://github.com/junit-team/junit4/blob/HEAD/CONTRIBUTING.md)
-* [Releasing](https://github.com/junit-team/junit4/blob/HEAD/doc/building-junit.txt)
+* [贡献](https://github.com/junit-team/junit4/blob/HEAD/CONTRIBUTING.md)
+* [发布](https://github.com/junit-team/junit4/blob/HEAD/doc/building-junit.txt)

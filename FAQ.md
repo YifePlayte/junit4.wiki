@@ -803,207 +803,219 @@ ant test-html
 
 有关更多信息，请参阅JUnit Ant任务。
 
-6. **How do I pass command-line arguments to a test execution?**
+6. **如何向测试执行传递命令行参数？**
 
-    Use the -D JVM command-line options, as in:
+您可以使用以下方式使用JVM命令行选项来传递参数：
 
-        -DparameterName=parameterValue 
+```sh
+-DparameterName=parameterValue
+```
 
-    If the number of parameters on the command line gets unweildy, pass in the location of a property file that defines a set of parameters. Alternatively, the JUnit-addons package contains the XMLPropertyManager and PropertyManager classes that allow you to define a property file (or XML file) containing test parameters.
+如果命令行上的参数数量变得复杂，您可以传递一个属性文件的位置，该文件定义了一组参数。另外，JUnit-addons包中包含XMLPropertyManager和PropertyManager类，允许您定义一个包含测试参数的属性文件（或XML文件）。
 
-7. **Why do I get a LinkageError when using XML interfaces in my test?**
+7. **为什么在我的测试中使用XML接口时会出现LinkageError？**
 
-    (Submitted by: Scott Stirling)
+（由Scott Stirling提交）
 
-    The workaround as of JUnit 3.7 is to add org.w3c.dom.* and org.xml.sax.* to your excluded.properties.
+截至JUnit 3.7版本，解决方法是将org.w3c.dom.*和org.xml.sax.*添加到您的excluded.properties文件中。
 
-    It's just a matter of time before this fix becomes incorporated into the released version of JUnit's excluded.properties, since JAXP is a standard part of JDK 1.4. It will be just like excluding org.omg.*. By the way, if you download the JUnit source from its Sourceforge CVS, you will find that these patterns have already been added to the default excluded.properties and so has a pattern for JINI. In fact, here is the current version in CVS, which demonstrates how to add exclusions to the list too:
+目前，这个修复方法已经被纳入了JUnit发布版本的excluded.properties中，因为JAXP是JDK 1.4的标准组成部分。这就像排除org.omg.*一样。顺便说一下，如果您从Sourceforge的CVS下载JUnit源代码，您会发现这些模式已经被添加到默认的excluded.properties中，还有一个用于JINI的模式。事实上，下面是CVS中的当前版本，演示了如何将排除添加到列表中：
 
-        #
-        # The list of excluded package paths for the TestCaseClassLoader
-        #
-        excluded.0=sun.*
-        excluded.1=com.sun.*
-        excluded.2=org.omg.*
-        excluded.3=javax.*
-        excluded.4=sunw.*
-        excluded.5=java.*
-        excluded.6=org.w3c.dom.*
-        excluded.7=org.xml.sax.*
-        excluded.8=net.jini.*
-              
+```
+#
+# The list of excluded package paths for the TestCaseClassLoader
+#
+excluded.0=sun.*
+excluded.1=com.sun.*
+excluded.2=org.omg.*
+excluded.3=javax.*
+excluded.4=sunw.*
+excluded.5=java.*
+excluded.6=org.w3c.dom.*
+excluded.7=org.xml.sax.*
+excluded.8=net.jini.*
+```
 
-    This is the most common case where the default excluded.properties list needs modification. The cause of the LinkageError is related to using JAXP in your test cases. By JAXP I mean the whole set of javax.xml.* classes and the supporting org.w3c.dom.* and org.xml.sax.* classes.
+这是最常见的情况，需要修改默认的excluded.properties列表。LinkageError的原因与在测试用例中使用JAXP有关。在此指的是整个javax.xml.*类集以及支持的org.w3c.dom.*和org.xml.sax.*类。
 
-    As stated above, the JUnit GUI TestRunners' classloader relies on the excluded.properties for classes it should delegate to the system classloader. JAXP is an unusual case because it is a standard Java extension library dependent on classes whose package names (org.w3c.dom.* and org.xml.sax.*) do not begin with a standard Java or Sun prefix. This is similar to the relationship between javax.rmi.* and the org.omg.* classes, which have been excluded by default in JUnit'ss excluded.properties for a while.
+如上所述，JUnit GUI TestRunners的类加载器依赖于excluded.properties，以决定应将哪些类委派给系统类加载器。JAXP是一个不寻常的情况，因为它是一个依赖于包名（org.w3c.dom.*和org.xml.sax.*）不以标准Java或Sun前缀开头的类的标准Java扩展库。这类似于javax.rmi.*与org.omg.*类之间的关系，这些类在JUnit的excluded.properties中已经默认排除了一段时间。
 
-    What can happen, and frequently does when using the JUnit Swing or AWT UI with test cases that reference, use or depend on JAXP classes, such as Log4J, Apache SOAP, Axis, Cocoon, etc., is that the JUnit class loader (properly) delegates javax.xml.* classes it "sees" to the system loader. But then the system loader, in the process of initializing and loading that JAXP class, links and loads up a bunch of org.w3c.dom/org.xml.sax classes. When it does so, the JUnit custom classloader is not involved at all because the system classloader never delegates "down" or checks with custom classloaders to see if a class is already loaded. At any point after this, if the JUnit loader is asked to load an org.w3c.dom/org.xml.sax class that it's never seen before, it will try to load it because the class' name doesn't match any of the patterns in the default exclude list. That's when a LinkageError occurs. This is really a flaw in the JUnit classloader design, but there is the workaround given above.
+当在JUnit Swing或AWT UI中使用引用、使用或依赖于JAXP类（例如Log4J、Apache SOAP、Axis、Cocoon等）的测试用例时，经常会出现以下情况：JUnit类加载器会将它“看到”的javax.xml.*类委派给系统加载器。然后，系统加载器在初始化和加载JAXP类的过程中，链接和加载一堆org.w3c.dom/org.xml.sax类。在这个过程中，JUnit自定义类加载器根本不参与，因为系统类加载器从不向下委托或检查自定义类加载器，以查看类是否已加载。在此之后的任何时候，如果要求JUnit加载一个它从未见过的org.w3c.dom/org.xml.sax类，它将尝试加载它，因为该类的名称与默认排除列表中的任何模式都不匹配。这就是LinkageError发生的时候。这实际上是JUnit类加载器设计上的一个缺陷，但上面提供了解决方法。
 
-    Java 2 JVMs keep classes (remember, classes and objects, though related, are different entities to the JVM - I'm talking about classes here, not object instances) in namespaces, identifying them by their fully qualified classname plus the instance of their defining (not initiating) loader. The JVM will attempt to assign all unloaded classes referenced by an already defined and loaded class to that class's defining loader. The JVM's classresolver routine (implemented as a C function in the JVM source code) keeps track of all these class loading events and "sees" if another classloader (such as the JUnit custom loader) attempts to define a class that has already been defined by the system loader. According to the rules of Java 2 loader constraints, in case a class has already been defined by the system loader, any attempts to load a class should first be delegated to the system loader. A "proper" way for JUnit to handle this feature would be to load classes from a repository other than the CLASSPATH that the system classloader knows nothing about. And then the JUnit custom classloader could follow the standard Java 2 delegation model, which is to always delegate class loading to the system loader, and only attempt to load if that fails. Since they both load from the CLASSPATH in the current model, if the JUnit loader delegated like it's supposed to, it would never get to load any classes since the system loader would always find them.
+Java 2 JVM将类（请记住，类和对象虽然相关，但在JVM中是不同的实体 - 我在这里谈论的是类，而不是对象实例）保存在命名空间中，通过其完全限定的类名加上其定义（不是启动）加载器的实例来识别它们。JVM将尝试将已定义和加载的类引用的所有未加载类分配给该类的定义加载器。JVM的类解析器例程（在JVM源代码中实现为C函数）跟踪所有这些类加载事件，并“看到”如果另一个类加载器（如JUnit自定义加载器）试图定义已由系统加载器定义的类。根据Java 2加载器约束的规则，如果类已由系统加载器定义，任何加载类的尝试应首先委派给系统加载器。JUnit以“正确”的方式处理此功能的方法将是从与系统类加载器无关的CLASSPATH以外的存储库加载类。然后JUnit自定义类加载器可以遵循标准的Java 2委派模型，即始终将类加载委派给系统加载器，只有在加载失败时才尝试加载。由于它们都从当前模型的CLASSPATH中加载，如果JUnit加载器像它应该的那样委派，它永远不会加载任何类，因为系统加载器总是会找到它们。
 
-    You could try to hack around this in the JUnit source by catching the LinkageError in TestCaseClassLoader's loadClass() method and then making a recovery call to findSystemClass() -- thereby delegating to the system loader after the violation has been caught. But this hack only works some of the time, because now you can have the reverse problem where the JUnit loader will load a host of org.w3c.dom/org.xml.sax classes, and then the system loader violates the loader contraints at some point when it tries to do exactly what I described above with JAXP because it doesn't ever delegate to its logical child (the JUnit loader). Inevitably, if your test cases use many JAXP and related XML classes, one or the other classloader will end up violating the constraints whatever you do.
+您可以尝试在TestCaseClassLoader的loadClass()方法中捕获LinkageError，然后在违规被捕获后对findSystemClass()进行恢复调用 - 从而在违规被捕获后委托给系统加载器。但是这种方法只在某些情况下有效，因为现在您可能会遇到反向问题，即JUnit加载器将加载一堆org.w3c.dom/org.xml.sax类，然后系统加载器在尝试使用JAXP执行我上面描述的操作时，在某些时候违反了加载器约束，因为它从不委派给其逻辑子加载器（JUnit加载器）。不论您做什么，不可避免地，如果您的测试用例使用许多JAXP和相关的XML类，其中一个类加载器会违反约束。
 
-8. **Why do I get the warning "AssertionFailedError: No tests found in XXX" when I run my test?**
+8. **为什么在运行我的测试时会出现警告"AssertionFailedError: No tests found in XXX"？**
 
-    Make sure you have more or more method annotated with @Test.
+请确保您的方法中有一个或多个使用@Test注解标注的方法。
 
-    For example:
+例如：
 
-        @Test
-        public void testSomething() {
+```java
+@Test
+public void testSomething() {
+}
+```
+
+9. **为什么在测试失败的堆栈跟踪中看到"Unknown Source"，而不是源文件的行号？**
+
+在堆栈跟踪中看到源文件和行号信息，需要启用Java编译器的调试选项。
+
+在从命令行调用Java编译器时，使用-g选项生成所有调试信息。
+
+在从Ant任务中调用Java编译器时，使用debug="on"属性。例如：
+
+```xml
+<javac srcdir="${src}" destdir="${build}" debug="on" />
+```
+
+在使用旧的JVM（JDK 1.1和大多数/全部1.2之前的版本）时，使用-JAVA_COMPILER=none JVM命令行参数运行JUnit，以防止运行时JIT编译遮挡行号信息。
+
+使用启用调试的方式编译测试源代码将显示断言失败的行。使用启用调试的方式编译非测试源代码将显示在被测试类中引发异常的行。
+
+10. **如何自动将所有测试类组织成一个TestSuite，而不需要显式地使用或管理TestSuite？**
+
+有多种方法可以实现这个目标。在Ant中，可以使用junit任务和batchtest元素：
+
+```xml
+<junit printsummary="yes" haltonfailure="yes">
+  ...
+  <batchtest fork="yes">
+    <fileset dir="${src.dir}">
+      <include name="**/*Test.java" />
+      <include name="**/Test*.java" />
+    </fileset>
+  </batchtest>
+</junit>
+```
+
+单元测试的惯用命名模式是`Test*.java`和`*Test.java`。相关的文档和示例可以在 http://ant.apache.org/manual/Tasks/junit.html 找到。
+
+您还可以使用JUnit-addons项目提供的DirectorySuiteBuilder和ArchiveSuiteBuilder（用于jar/zip文件）类：
+
+```java
+DirectorySuiteBuilder builder = new DirectorySuiteBuilder();
+builder.setSuffix("Test");
+Test suite = builder.suite("/home/project/myproject/tests");
+```
+
+相关的文档和示例可以在 http://junit-addons.sourceforge.net 找到。
+
+您也可以编写自己的自定义测试套件构建器。
+
+您可以让您的测试类实现一个接口，并编写一个树遍历器来加载目录中的每个类，检查类，并将实现接口的任何类添加到一个TestSuite中。
+
+只有当您对使用测试类的命名约定非常不舒服时，才可能需要采取这种方法。除了对于更大的测试套件来说速度较慢之外，最终是否花费更多的精力遵循命名约定，还是让测试类实现一个接口，是值得商榷的！
+
+这种方法的示例可以在 http://www.javaworld.com/javaworld/jw-12-2000/jw-1221-junit_p.html 找到。
+
+### 最佳实践
+
+1. **什么时候应该编写测试？**
+
+测试应该在编写代码之前编写。测试优先的编程方式是只有在自动化测试失败时才编写新代码。
+
+良好的测试告诉您如何为预期的用途最佳地设计系统。它们以可执行的格式有效地传达了如何使用软件。它们还防止了基于猜测的过度构建系统的趋势。当所有测试都通过时，您就知道完成了！
+
+每当客户测试失败或报告了错误时，首先编写必要的单元测试来暴露错误，然后修复它们。这几乎使得特定的错误无法在以后重新出现。
+
+测试驱动开发比在代码似乎工作正常后编写测试要有趣得多。不妨试一试！
+
+2. **我是否需要为所有东西编写测试？**
+
+不需要，只需测试一切可能会出现问题的内容。
+
+要实际并最大化您的测试投资。请记住，测试投资与设计投资相等。如果没有报告缺陷，并且您的设计对变化有良好的响应，那么您可能已经足够测试了。如果您花费了大量时间来修复缺陷，并且您的设计难以扩展，那么您应该编写更多的测试。
+
+如果某些内容难以测试，通常这是改进设计的机会。尝试改进设计，使其更易于测试，通过这样做，通常会出现更好的设计。
+
+3. **“太简单以至于不会出错”的标准有多简单？**
+
+（由J. B. Rainsberger提交）
+
+一般的哲学观点是：如果它无法自行出错，那么它就太简单以至于不会出错。
+
+首先举个getX()方法的例子。假设getX()方法只返回实例变量的值。在这种情况下，getX()除非编译器或解释器也出错，否则不会出错。因此，不需要测试getX()；这没有任何好处。setX()方法也是如此，尽管如果您的setX()方法执行参数验证或具有任何副作用，您可能需要测试它。
+
+接下来的例子：假设您编写了一个方法，它只是将参数转发到另一个对象上调用的方法。这个方法太简单，不会出错。
+
+```java
+public void myMethod(final int a, final String b) {
+    myCollaborator.anotherMethod(a, b);
+}
+```
+
+myMethod几乎不可能出错，因为它什么都不做：它将其输入转发到另一个对象，仅此而已。
+
+这个方法的唯一前提条件是“myCollaborator != null”，但通常是构造函数的责任，而不是myMethod的责任。如果您担心，可以添加一个测试来验证每个构造函数始终将myCollaborator设置为非null的值。
+
+myMethod唯一可能出错的方式是myCollaborator.anotherMethod()出错。在这种情况下，测试myCollaborator，而不是当前类。
+
+当然，即使对这些简单的方法添加测试，也可以防止有人进行重构，使方法“不再那么简单”。不过，在这种情况下，重构者需要意识到该方法现在足够复杂，有可能出错，并且应该为其编写测试 - 最好是在重构之前。
+
+另一个例子：假设您有一个JSP，就像一个好的程序员一样，您已将其中的所有业务逻辑移除。它所做的只是为一些JavaBean提供布局，永远不会执行任何可能改变任何对象值的操作。这个JSP太简单，不会出错，由于JSP通常很难测试，您应该努力使所有JSP太简单而不会出错。
+
+测试的方法如下：
+
+```plaintext
+变得谨慎并测试一切() {
+    while 重复编写相同的内容 {
+        变得更加积极();
+        编写更少的测试();
+        为更有趣的情况编写测试();
+        if (因为愚蠢的缺陷而受伤) {
+            感到愚蠢();
+            变得谨慎并测试一切();
         }
-              
+    }
+}
+```
 
-9. **Why do I see "Unknown Source" in the stack trace of a test failure, rather than the source file's line number?**
+如您所见，循环永远不会终止。
 
-    The debug option for the Java compiler must be enabled in order to see source file and line number information in a stack trace.
+4. **我应该多频繁运行我的测试？**
 
-    When invoking the Java compiler from the command line, use the -g option to generate all debugging info.
+尽可能经常运行所有单元测试，最好在每次更改代码时都运行。确保所有单元测试始终达到100%的覆盖率。频繁的测试使您确信您的更改不会破坏任何内容，通常减轻了在黑暗中进行编程的压力。
 
-    When invoking the Java compiler from an Ant task, use the debug="on" attribute. For example:
+对于较大的系统，您可以只运行与您正在处理的代码相关的特定测试套件。
 
-        <javac srcdir="${src}" destdir="${build}" debug="on" /> 
+每天（或每夜）至少运行一次所有的验收测试、集成测试、压力测试和单元测试。
 
-    When using older JVMs pre-Hotspot (JDK 1.1 and most/all 1.2), run JUnit with the -DJAVA_COMPILER=none JMV command line argument to prevent runtime JIT compilation from obscuring line number info.
+如果您正在使用Eclipse，请务必查看David Saff的持续测试插件。
 
-    Compiling the test source with debug enabled will show the line where the assertion failed. Compiling the non-test source with debug enabled will show the line where an exception was raised in the class under test.
+5. **当报告一个缺陷时我该怎么做？**
 
-10. **How do I organize all test classes in a TestSuite automatically and not use or manage a TestSuite explicitly?**
+测试驱动开发通常会降低软件的缺陷密度。但是，我们都会犯错误，所以有时候缺陷会被漏掉。当发生这种情况时，请编写一个会暴露缺陷的失败测试。当测试通过时，您就知道缺陷被修复了！
 
-    There are a number of ways to do this. In Ant, use the junit task and the batchtest element:
-    
-        <junit printsummary="yes" haltonfailure="yes">
-          ...
-          <batchtest fork="yes">
-            <fileset dir="${src.dir}">
-               <include name="**/*Test.java" />
-               <include name="**/Test*.java" />
-            </fileset>
-          </batchtest>
-        </junit> 
+不要忘记将其视为一个学习机会。也许通过更积极地测试一切可能会出错的内容，可以预防缺陷的发生。
 
-    Idiomatic naming patterns for unit tests are `Test*.java` and `*Test.java`. Documentation and examples are at http://ant.apache.org/manual/Tasks/junit.html.
+6. **为什么不直接使用System.out.println()？**
 
-    Use the DirectorySuiteBuilder and ArchiveSuiteBuilder (for jar/zip files) classes provided by JUnit-addons project:
+在代码中插入调试语句是一种低技术的方法来调试代码。通常需要手动扫描每次运行程序时的输出，以确保代码按预期工作。
 
-            DirectorySuiteBuilder builder = new DirectorySuiteBuilder();
-            builder.setSuffix("Test");
-            Test suite = builer.suite("/home/project/myproject/tests"); 
+从长远来看，通过自动化的JUnit测试来编码预期结果通常需要更少的时间，并且其价值随时间保持不变。如果很难编写一个断言预期结果的测试，那么这些测试可能在告诉您较短和更内聚的方法将会改进您的设计。
 
-    Documentation and examples are at http://junit-addons.sourceforge.net.
+7. **为什么不直接使用调试器？**
 
-    Write your own custom suite builder.
+调试器通常用于逐步执行代码并检查沿途的变量是否包含预期的值。但是，在调试器中逐步执行程序是一个手动的过程，需要进行繁琐的视觉检查。本质上，调试会话只是一个手动检查预期与实际结果的过程。此外，每次程序发生变化，我们都必须手动在调试器中回溯程序，以确保没有出现问题。
 
-    Have your test classes implement an interface and write a treewalker to load each class in a directory, inspect the class, and add any classes that implement the interface to a TestSuite.
+通过自动化的JUnit测试来编码预期结果通常需要更少的时间，并且其价值随时间保持不变。如果很难编写一个测试来断言预期值，那么这些测试可能在告诉您较短和更内聚的方法将会改进您的设计。
 
-    You might only want to do this if you are very uncomfortable with using a naming convention for test classes. Aside from being slow for larger suites, ultimately it's arguable whether it's more effort to follow a naming convention that have test classes implement an interface!
+### 杂项
 
-    An example of this approach is at http://www.javaworld.com/javaworld/jw-12-2000/jw-1221-junit_p.html.
+1. **如何将JUnit与我的集成开发环境（IDE）集成？**
 
-### Best Practices
+JUnit官网维护了一份IDE集成说明的列表。
 
-1. **When should tests be written?**
+2. **在测试失败时如何启动调试器？**
 
-    Tests should be written before the code. Test-first programming is practiced by only writing new code when an automated test is failing.
+在调试器下启动TestRunner，并配置调试器以捕获junit.framework.AssertionFailedError异常。
 
-    Good tests tell you how to best design the system for its intended use. They effectively communicate in an executable format how to use the software. They also prevent tendencies to over-build the system based on speculation. When all the tests pass, you know you're done!
+如何配置取决于您喜欢使用的调试器。大多数Java调试器都提供了在引发特定异常时停止程序的支持。
 
-    Whenever a customer test fails or a bug is reported, first write the necessary unit test(s) to expose the bug(s), then fix them. This makes it almost impossible for that particular bug to resurface later.
+请注意，这只会在发生预期失败时启动调试器。
 
-    Test-driven development is a lot more fun than writing tests after the code seems to be working. Give it a try!
+3. **我在哪里可以找到类似于JUnit的其他语言的单元测试框架？**
 
-2. **Do I have to write a test for everything?**
-
-    No, just test everything that could reasonably break.
-
-    Be practical and maximize your testing investment. Remember that investments in testing are equal investments in design. If defects aren't being reported and your design responds well to change, then you're probably testing enough. If you're spending a lot of time fixing defects and your design is difficult to grow, you should write more tests.
-
-    If something is difficult to test, it's usually an opportunity for a design improvement. Look to improve the design so that it's easier to test, and by doing so a better design will usually emerge.
-
-3. **How simple is 'too simple to break'?**
-
-    (Submitted by: J. B. Rainsberger)
-
-    The general philosophy is this: if it can't break on its own, it's too simple to break.
-
-    First example is the getX() method. Suppose the getX() method only answers the value of an instance variable. In that case, getX() cannot break unless either the compiler or the interpreter is also broken. For that reason, don't test getX(); there is no benefit. The same is true of the setX() method, although if your setX() method does any parameter validation or has any side effects, you likely need to test it.
-
-    Next example: suppose you have written a method that does nothing but forward parameters into a method called on another object. That method is too simple to break.
-
-        public void myMethod(final int a, final String b) {
-            myCollaborator.anotherMethod(a, b);
-        }
-              
-
-    myMethod cannot possibly break because it does nothing: it forwards its input to another object and that's all.
-
-    The only precondition for this method is "myCollaborator != null", but that is generally the responsibility of the constructor, and not of myMethod. If you are concerned, add a test to verify that myCollaborator is always set to something non-null by every constructor.
-
-    The only way myMethod could break would be if myCollaborator.anotherMethod() were broken. In that case, test myCollaborator, and not the current class.
-
-    It is true that adding tests for even these simple methods guards against the possibility that someone refactors and makes the methods "not-so-simple" anymore. In that case, though, the refactorer needs to be aware that the method is now complex enough to break, and should write tests for it -- and preferably before the refactoring.
-
-    Another example: suppose you have a JSP and, like a good programmer, you have removed all business logic from it. All it does is provide a layout for a number of JavaBeans and never does anything that could change the value of any object. That JSP is too simple to break, and since JSPs are notoriously annoying to test, you should strive to make all your JSPs too simple to break.
-
-    Here's the way testing goes:
-
-        becomeTimidAndTestEverything
-        while writingTheSameThingOverAndOverAgain
-            becomeMoreAggressive
-            writeFewerTests
-            writeTestsForMoreInterestingCases
-            if getBurnedByStupidDefect
-                feelStupid
-                becomeTimidAndTestEverything
-            end
-        end
-              
-
-    The loop, as you can see, never terminates.
-
-4. **How often should I run my tests?**
-
-    Run all your unit tests as often as possible, ideally every time the code is changed. Make sure all your unit tests always run at 100%. Frequent testing gives you confidence that your changes didn't break anything and generally lowers the stress of programming in the dark.
-
-    For larger systems, you may just run specific test suites that are relevant to the code you're working on.
-
-    Run all your acceptance, integration, stress, and unit tests at least once per day (or night).
-
-    If you're using Eclipse, be sure to check out David Saff's continuous testing plug-in.
-
-5. **What do I do when a defect is reported?**
-
-    Test-driven development generally lowers the defect density of software. But we're all fallible, so sometimes a defect will slip through. When this happens, write a failing test that exposes the defect. When the test passes, you know the defect is fixed!
-
-    Don't forget to use this as a learning opportunity. Perhaps the defect could have been prevented by being more aggressive about testing everything that could reasonably break.
-
-6. **Why not just use System.out.println()?**
-
-    Inserting debug statements into code is a low-tech method for debugging it. It usually requires that output be scanned manually every time the program is run to ensure that the code is doing what's expected.
-
-    It generally takes less time in the long run to codify expectations in the form of an automated JUnit test that retains its value over time. If it's difficult to write a test to assert expectations, the tests may be telling you that shorter and more cohesive methods would improve your design.
-
-7. **Why not just use a debugger?**
-
-    Debuggers are commonly used to step through code and inspect that the variables along the way contain the expected values. But stepping through a program in a debugger is a manual process that requires tedious visual inspections. In essence, the debugging session is nothing more than a manual check of expected vs. actual results. Moreover, every time the program changes we must manually step back through the program in the debugger to ensure that nothing broke.
-
-    It generally takes less time to codify expectations in the form of an automated JUnit test that retains its value over time. If it's difficult to write a test to assert expected values, the tests may be telling you that shorter and more cohesive methods would improve your design.
-
-### Miscellaneous
-
-1. **How do I integrate JUnit with my IDE?**
-
-    The JUnit home page maintains a list of IDE integration instructions.
-
-2. **How do I launch a debugger when a test fails?**
-
-    Start the TestRunner under the debugger and configure the debugger so that it catches the junit.framework.AssertionFailedError.
-
-    How you configure this depends on the debugger you prefer to use. Most Java debuggers provide support to stop the program when a specific exception is raised.
-
-    Notice that this will only launch the debugger when an expected failure occurs.
-
-3. **Where can I find unit testing frameworks similar to JUnit for other languages?**
-
-    XProgramming.com maintains a complete list of available xUnit testing frameworks.
-
+XProgramming.com维护了一份所有可用的xUnit测试框架的完整列表。

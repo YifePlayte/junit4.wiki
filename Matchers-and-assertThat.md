@@ -1,6 +1,6 @@
 # assertThat
 
-Joe Walnes built a new assertion mechanism on top of what was then JMock 1. The method name was assertThat, and the syntax looked like this:
+Joe Walnes 在当时的 JMock 1 的基础上构建了一种新的断言机制。这个方法叫做 `assertThat`，语法如下：
 
 ```java
 assertThat(x, is(3));
@@ -9,76 +9,75 @@ assertThat(responseString, either(containsString("color")).or(containsString("co
 assertThat(myList, hasItem("3"));
 ```
 
-More generally:
+更一般地说：
 
 ```java
 assertThat([value], [matcher statement]);
 ```
 
-Advantages of this assertion syntax include:
+这种断言语法的优点包括：
 
-More readable and typeable: this syntax allows you to think in terms of subject, verb, object (assert "x is 3") rather than `assertEquals`, which uses verb, object, subject (assert "equals 3 x")
+更易读和易输入：这种语法允许您按照主语、谓词、宾语的方式思考（断言 "x 是 3"），而不是使用 `assertEquals`，后者使用谓词、宾语、主语的方式（断言 "x 等于 3"）
 
-Combinations: any matcher statement s can be negated (`not(s)`), combined (`either(s).or(t)`), mapped to a collection (`each(s)`), or used in custom combinations (`afterFiveSeconds(s)`)
+组合：任何匹配器语句 s 都可以被否定（`not(s)`），组合（`either(s).or(t)`），映射到集合（`each(s)`），或在自定义组合中使用（`afterFiveSeconds(s)`）
 
-Readable failure messages. Compare:
+可读性强的失败消息。比较：
 
 ```java
 assertTrue(responseString.contains("color") || responseString.contains("colour"));
-// ==> failure message: 
+// ==> 失败消息: 
 // java.lang.AssertionError:
 
-
 assertThat(responseString, anyOf(containsString("color"), containsString("colour")));
-// ==> failure message:
+// ==> 失败消息:
 // java.lang.AssertionError: 
-// Expected: (a string containing "color" or a string containing "colour")
-//      got: "Please choose a font"
+// 期望值: (包含 "color" 的字符串 或 包含 "colour" 的字符串)
+//      实际值: "Please choose a font"
 ```
 
-Custom Matchers. By implementing the Matcher interface yourself, you can get all of the above benefits for your own custom assertions.
+自定义匹配器。通过自己实现 Matcher 接口，您可以为自己的自定义断言获得上述所有优点。
 
-For a more thorough description of these points, see Joe Walnes's original post.
+有关这些观点的更详细描述，请参阅 Joe Walnes 的原始帖子。
 
-We have decided to include this API directly in JUnit. It's an extensible and readable syntax, and it enables new features, like assumptions and theories.
+我们决定将此 API 直接包含在 JUnit 中。这是一种可扩展和可读性强的语法，它还支持新功能，如假设（assumptions）和理论（theories）。
 
-Some notes:
+一些注意事项：
 
-The old assert methods are never, ever, going away. Developers may continue using the old assertEquals, assertTrue, and so on.
-The second parameter of an assertThat statement is a Matcher. We include the Matchers we want as static imports, like this:
+旧的断言方法永远不会消失。开发人员可以继续使用旧的 assertEquals、assertTrue 等方法。
+`assertThat` 语句的第二个参数是一个 Matcher。我们通过静态导入方式包含所需的 Matchers，如下所示：
 
 ```java
 import static org.hamcrest.CoreMatchers.is;
 ```
 
-or:
+或者：
 
 ```java
 import static org.hamcrest.CoreMatchers.*;
 ```
 
-Manually importing Matcher methods can be frustrating. Eclipse 3.3 includes the ability to define "Favorite" classes to import static methods from, which makes it easier (Search for "Favorites" in the Preferences dialog). We expect that support for static imports will improve in all Java IDEs in the future.
+手动导入 Matcher 方法可能会很繁琐。Eclipse 3.3 支持定义“喜爱的”类，以导入静态方法，这会让操作更加便捷（在首选项对话框中搜索“Favorites”）。我们预计未来所有 Java IDE 都会提供对静态导入的支持。
 
-To allow compatibility with a wide variety of possible matchers, we have decided to include the classes from hamcrest-core, from the Hamcrest project. This is the first time that third-party classes have been included in JUnit.
+为了兼容各种可能的匹配器，我们决定将 Hamcrest 项目的 `hamcrest-core` 类包含在内。这是第一次在 JUnit 中包含第三方类。
 
-JUnit currently ships with a few matchers, defined in `org.hamcrest.CoreMatchers` and `org.junit.matchers.JUnitMatchers`.
- 
-To use many, many more, consider downloading the full hamcrest package:
-* Hamcrest page http://code.google.com/p/hamcrest/wiki/Tutorial
-* Hamcrest Java on GitHub: https://github.com/hamcrest/JavaHamcrest
+JUnit 当前附带了一些匹配器，定义在 `org.hamcrest.CoreMatchers` 和 `org.junit.matchers.JUnitMatchers` 中。
 
-JUnit contains special support for comparing string and array values, giving specific information on how they differ. This is not yet available using the assertThat syntax, but we hope to bring the two assert methods into closer alignment in future releases.
+要使用更多的匹配器，请考虑下载完整的 hamcrest 包：
+* Hamcrest 页面 http://code.google.com/p/hamcrest/wiki/Tutorial
+* Hamcrest Java 在 GitHub 上: https://github.com/hamcrest/JavaHamcrest
+
+JUnit 特别支持比较字符串和数组值，提供有关它们如何不同的具体信息。尽管还不支持使用 `assertThat` 语法，但我们希望在将来的版本中将这两种断言方法更加紧密地结合起来。
 
 # JUnit Matchers
-JUnit includes useful matchers for use with the assertThat method, but they are not currently included in the basic CoreMatchers class from hamcrest.
+JUnit 包含可用于 `assertThat` 方法的有用匹配器，但它们当前尚未包含在 hamcrest 的基本 CoreMatchers 类中。
 - Javadoc JUnitMatchers [http://junit.org/junit4/javadoc/latest/org/junit/matchers/JUnitMatchers.html](http://junit.org/junit4/javadoc/latest/org/junit/matchers/JUnitMatchers.html)
 
 # Hamcrest CoreMatchers
-Useful Hamcrest CoreMatchers are included in the JUnit distribution
+JUnit 分发中包含有用的 Hamcrest CoreMatchers
 - JavaDoc Hamcrest CoreMatchers [http://junit.org/junit4/javadoc/latest/org/hamcrest/CoreMatchers.html](http://junit.org/junit4/javadoc/latest/org/hamcrest/CoreMatchers.html)
 
-# Thirdparty Matchers
-Other, potentially Matchers out there include
-- [Excel spreadsheet matchers](https://github.com/tobyweston/simple-excel)
-- [JSON matchers](https://github.com/hertzsprung/hamcrest-json)
-- [XML/XPath matchers](https://github.com/davidehringer/xml-matchers)
+# 第三方 Matchers
+其他可能的 Matchers 包括
+- [Excel 表格匹配器](https://github.com/tobyweston/simple-excel)
+- [JSON 匹配器](https://github.com/hertzsprung/hamcrest-json)
+- [XML/XPath 匹配器](https://github.com/davidehringer/xml-matchers)

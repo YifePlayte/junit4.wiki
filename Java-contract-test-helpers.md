@@ -1,12 +1,12 @@
-Certain code you override or implement is expected to adhere to contracts laid out in the Java SDK.  Examples of these are:
-- equals method: http://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#equals(java.lang.Object)
-- hashcode method: http://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#hashCode()
-- Comparable interface: http://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html
-- Serializable interface: http://docs.oracle.com/javase/8/docs/api/java/io/Serializable.html
+您重写或实现的某些代码应该遵循 Java SDK 中规定的合同。其中一些示例包括：
+- equals 方法：http://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#equals(java.lang.Object)
+- hashcode 方法：http://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#hashCode()
+- Comparable 接口：http://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html
+- Serializable 接口：http://docs.oracle.com/javase/8/docs/api/java/io/Serializable.html
 
-A project called junit-addons on SourceForge has test superclasses that enable compliance testing of objects to these java contracts
+一个名为 junit-addons 的项目在 SourceForge 上提供了测试超类，用于测试对象是否遵循这些 Java 合同
 - http://junit-addons.sourceforge.net/junitx/extensions/package-frame.html
 
-Although these test helper classes work without issue, they are designed for pre-generic java, and JUnit 3.x and could be confusing to developers used to JUnit 4.x annotations style of test implementation.
+尽管这些测试辅助类可以正常使用，但它们是为早期版本的 Java 设计的，适用于 JUnit 3.x，并且可能对习惯于 JUnit 4.x 注解风格的开发人员产生困惑。
 
-The project [Equals Verifier](https://github.com/jqno/equalsverifier) provides support for testing `equals` and `hashCode`.
+项目 [Equals Verifier](https://github.com/jqno/equalsverifier) 提供了对 `equals` 和 `hashCode` 的测试支持。

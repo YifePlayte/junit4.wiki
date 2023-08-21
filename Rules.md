@@ -1,12 +1,10 @@
-### Rules ###
+### 规则 ###
 
-- Rules allow very flexible addition or redefinition of the behavior
-  of each test method in a test class.  Testers can reuse or extend one of the 
-  provided Rules below, or write their own.
+- 规则允许在测试类中的每个测试方法的行为非常灵活的添加或重新定义。测试人员可以重复使用或扩展下面提供的规则之一，或者编写自己的规则。
 
-### Example ###
+### 示例 ###
 
-For an example of a rule usage, there follows a test using the TemporaryFolder and ExpectedException rules:
+以下是使用TemporaryFolder和ExpectedException规则的测试示例：
 
 ```java
 public class DigitalAssetManagerTest {
@@ -42,12 +40,11 @@ public class DigitalAssetManagerTest {
 }
 ```
 
+# 在发行版中提供的基本规则 #
 
-# Base Rules Provided in The Distribution #
+## TemporaryFolder规则
 
-## TemporaryFolder Rule 
-
-- The TemporaryFolder Rule allows creation of files and folders that are deleted when the test method finishes (whether it passes or fails). By default no exception is thrown if resources cannot be deleted:
+- TemporaryFolder规则允许创建在测试方法完成时（无论测试是否通过或失败）被删除的文件和文件夹。默认情况下，如果无法删除资源，不会抛出异常：
 
 ```java
 public static class HasTempFolder {
@@ -63,21 +60,18 @@ public static class HasTempFolder {
 } 
 ```
 
-- `TemporaryFolder#newFolder(String... folderNames)` creates recursively deep temporary folders 
-- `TemporaryFolder#newFile()` creates a randomly named new file, and `#newFolder()` creates a randomly named new folder
-- Starting with version 4.13 `TemporaryFolder` optionally allows strict verification of deleted resources
-which fails the test with `AssertionError` if resources cannot be deleted. This feature can only be opted for by using the `#builder()` method. By default strict verification is disabled which maintains backward compatibility.
+- `TemporaryFolder#newFolder(String... folderNames)` 递归地创建临时文件夹
+- `TemporaryFolder#newFile()` 创建一个随机命名的新文件，`#newFolder()` 创建一个随机命名的新文件夹
+- 从版本4.13开始，`TemporaryFolder`还可以选择严格验证已删除的资源，如果无法删除资源，则会使用`AssertionError`使测试失败。此功能只能通过使用`#builder()`方法来选择。默认情况下，严格验证是禁用的，这保持了向后兼容性。
 
 ```java
 @Rule 
 public TemporaryFolder folder = TemporaryFolder.builder().assureDeletion().build();
 ```
 
-## ExternalResource Rules 
+## ExternalResource规则
 
-- ExternalResource is a base class for Rules (like TemporaryFolder)
-  that set up an external resource before a test (a file, socket, server,
-  database connection, etc.), and guarantee to tear it down afterward:
+- ExternalResource是规则（如TemporaryFolder）的基类，可在测试之前（文件、套接字、服务器、数据库连接等）设置外部资源，并保证在测试结束后将其关闭：
 
 ```java
 public static class UsesExternalResource {
@@ -103,11 +97,9 @@ public static class UsesExternalResource {
 }
 ```
 
-## ErrorCollector Rule
+## ErrorCollector规则
 
-- The ErrorCollector Rule allows execution of a test to continue
-  after the first problem is found (for example, to collect _all_ the 
-  incorrect rows in a table, and report them all at once):
+- ErrorCollector规则允许在找到第一个问题后继续执行测试（例如，收集表中所有不正确的行，并一次报告所有问题）：
 
 ```java
 public static class UsesErrorCollectorTwice {
@@ -122,10 +114,9 @@ public static class UsesErrorCollectorTwice {
 }
 ```
 
-## Verifier Rule
-- Verifier is a base class for Rules like ErrorCollector, which
-  can turn otherwise passing test methods into failing tests if a verification
-  check is failed.
+## Verifier规则
+
+- Verifier是Rule的基类，如ErrorCollector，可以将原本通过的测试方法转换为失败的测试，如果验证检查失败。
 
 ```java
 
@@ -156,14 +147,14 @@ public static class UsesVerifier {
 }
 ```
 
-## TestWatchman/TestWatcher Rules
+## TestWatchman/TestWatcher规则
 
-- TestWatcher replaces TestWatchman from version 4.9.  It implements TestRule, not MethodRule
+- TestWatcher从版本4.9开始替代TestWatchman。它实现了TestRule，而不是MethodRule。
 -- http://junit.org/javadoc/latest/org/junit/rules/TestWatcher.html
-- TestWatchman was introduced in JUnit 4.7, it uses a MethodRule, which is now deprecated. 
+- TestWatchman在JUnit 4.7中引入，它使用MethodRule，现在已弃用。
 -- http://junit.org/javadoc/latest/org/junit/rules/TestWatchman.html
-- TestWatcher (and the deprecated TestWatchman) are base classes for Rules that take note of the testing action, without modifying it.  For example, this class will keep a log of each passing and failing test:
-     
+- TestWatcher（和已弃用的TestWatchman）是用于获取测试操作信息的基类，而不修改测试操作。例如，此类将保留每个通过和失败的测试的日志：
+
 ```java
 import static org.junit.Assert.fail; 
 import org.junit.AssumptionViolatedException; 
@@ -221,9 +212,9 @@ public class WatchmanTest {
 }
 ```
 
-## TestName Rule
+## TestName规则
 
-- The TestName Rule makes the current test name available inside test methods:
+- TestName规则使当前测试名称在测试方法内部可用：
 
 ```java
 public class NameRuleTest {
@@ -242,9 +233,9 @@ public class NameRuleTest {
 }
 ```
 
-## Timeout Rule
+## Timeout规则
 
-- The Timeout Rule applies the same timeout to all test methods in a class:
+- Timeout规则将相同的超时应用于类中的所有测试方法：
 
 ```java
 public static class HasGlobalTimeout {
@@ -267,10 +258,9 @@ public static class HasGlobalTimeout {
 }
 ```
 
-## ExpectedException Rules
+## ExpectedException规则
 
-- The ExpectedException Rule allows in-test specification
-  of expected exception types and messages:
+- ExpectedException规则允许在测试内部指定预期的异常类型和消息：
     
 ```java
 public static class HasExpectedException {
@@ -300,13 +290,9 @@ public static class HasExpectedException {
 
 ## ClassRule ##
 
-The `ClassRule` annotation extends the idea of method-level Rules,
-adding static fields that can affect the operation of a whole class.  Any
-subclass of `ParentRunner`, including the standard `BlockJUnit4ClassRunner` 
-and `Suite` classes, will support `ClassRule`s.
+- `ClassRule`注解扩展了方法级别的规则的概念，添加了可以影响整个类的操作的静态字段。任何`ParentRunner`的子类，包括标准的`BlockJUnit4ClassRunner`和`Suite`类，都将支持`ClassRule`。
 
-For example, here is a test suite that connects to a server once before
-all the test classes run, and disconnects after they are finished:
+例如，以下是一个测试套件，它在所有测试类运行之前连接到服务器一次，并在它们完成后断开连接：
 
 ```java
 @RunWith(Suite.class)
@@ -331,7 +317,7 @@ public class UsesExternalResource {
 
 ## RuleChain ##
 
-The RuleChain rule allows ordering of TestRules:
+RuleChain规则允许对TestRules进行排序：
 
 ```java
 public static class UseRuleChain {
@@ -348,7 +334,7 @@ public static class UseRuleChain {
 }
 ```
 
-writes the log
+将写入日志
 
 ```
 starting outer rule
@@ -359,9 +345,9 @@ finished middle rule
 finished outer rule
 ```
 
-# Custom Rules #
+# 自定义规则 #
 
-Most custom rules can be implemented as an extension of the `ExternalResource` rule. However, if you need more information about the test class or method in question, you'll need to implement the `TestRule` interface.
+大多数自定义规则可以实现为`ExternalResource`规则的扩展。但是，如果您需要有关所讨论的测试类或方法的更多信息，您将需要实现`TestRule`接口。
 
 ```java
 import org.junit.rules.TestRule;
@@ -376,7 +362,7 @@ public class IdentityRule implements TestRule {
 }
 ```
 
-Of course, the power from implementing `TestRule` comes from using a combination of custom constructors, adding methods to the class for use in tests, and wrapping the provided `Statement` in a new `Statement`. For instance, consider the following test rule that provides a named logger for every test:
+当然，通过使用自定义构造函数，为测试添加方法并将提供的`Statement`包装在新的`Statement`中来实现`TestRule`的功能。例如，考虑以下为每个测试提供命名日志记录器的测试规则：
 
 ```java
 package org.example.junit;
@@ -407,7 +393,7 @@ public class TestLogger implements TestRule {
 }
 ```
 
-Then that rule could be applied like so:
+然后，该规则可以像这样应用：
 
 ```java
 import java.util.logging.Logger;

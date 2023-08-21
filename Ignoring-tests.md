@@ -1,12 +1,12 @@
-# Ignoring a Test
-If for some reason, you don't want a test to fail, you just want it ignored, you temporarily disable a test.
+# 忽略测试
+如果由于某些原因，您不希望测试失败，而只是希望将其忽略，您可以临时禁用一个测试。
 
-To ignore a test in JUnit you can either comment a method, or delete the `@Test` annotation; but the test runner will not report such a test. Alternatively, you can add the `@Ignore` annotation in front or after `@Test`. Test runners will report the number of ignored tests, along with the number of tests that ran and the number of tests that failed. 
+在 JUnit 中，要忽略一个测试，您可以将方法注释掉或删除 `@Test` 注解；但测试运行器将不会报告此类测试。另外，您还可以在 `@Test` 前面或后面添加 `@Ignore` 注解。测试运行器将报告被忽略的测试数量，以及运行的测试数量和失败的测试数量。
 
-Note that `@Ignore` takes an optional parameter (a String) if you want to record a reason why a test is being ignored.
+请注意，`@Ignore` 接受一个可选参数（一个字符串），用于记录忽略测试的原因。
 
 ```java
-@Ignore("Test is ignored as a demonstration")
+@Ignore("此测试被忽略，仅作为演示")
 @Test
 public void testSame() {
     assertThat(1, is(1));

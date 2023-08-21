@@ -1,17 +1,16 @@
-A test fixture is a fixed state of a set of objects used as a baseline for running tests. The purpose of a test fixture is to ensure that there is a well known and fixed environment in which tests are run so that results are repeatable. Examples of fixtures:
-- Preparation of input data and setup/creation of fake or mock objects
-- Loading a database with a specific, known set of data
-- Copying a specific known set of files
-creating a test fixture will create a set of objects initialized to certain states.
+测试装置（Test Fixture）是一组对象的固定状态，作为运行测试的基准。测试装置的目的是确保在运行测试时存在一个已知的和固定的环境，以便结果是可重复的。测试装置的示例包括：
+- 准备输入数据和设置/创建伪造或模拟对象
+- 使用特定已知数据集加载数据库
+- 复制特定已知文件集
+创建测试装置将创建一组对象，这些对象被初始化为特定状态。
 
-JUnit provides annotations so that test classes can have fixture run before or after every test, or one time fixtures that run before and after only once for all test methods in a class.
+JUnit提供了注解，以便测试类可以在每个测试之前或之后运行装置，或者一次性装置，仅在类中的所有测试方法之前和之后运行一次。
 
-There are four fixture annotations: two for class-level fixtures and two for method-level ones. At the
-class level, you have `@BeforeClass` and `@AfterClass`, and at the method (or test) level, you have `@Before` and `@After`.
+有四个装置注解：两个用于类级装置，两个用于方法级装置。在类级别，您有`@BeforeClass`和`@AfterClass`，在方法（或测试）级别，您有`@Before`和`@After`。
 
-A deeper explanation of fixtures, and how they could also be implemented using `Rules` is discussed [here]( https://garygregory.wordpress.com/2011/09/25/understaning-junit-method-order-execution/).
+关于测试装置的更深入解释，以及如何使用`Rules`来实现它们，可以在[这里](https://garygregory.wordpress.com/2011/09/25/understaning-junit-method-order-execution/)找到。
 
-An example of usage:
+以下是一个使用示例：
 
 ```java
 package test;
@@ -81,7 +80,7 @@ public class TestFixturesExample {
 }
 ```
 
-Will Output something like the following:
+上述代码的输出类似于以下内容：
 
 ```text
 @BeforeClass setUpClass

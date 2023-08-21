@@ -1,21 +1,20 @@
-# Test execution order
+# 测试执行顺序
 
-By design, JUnit does not specify the execution order of test method invocations. Originally the methods were simply invoked in the order returned by the reflection API. However, using the JVM order is unwise since the Java platform does not specify any particular order, and in fact JDK 7 returns a more or less random order. Of course, well-written test code would not assume any order, but some do, and a predictable failure is better than a random failure on certain platforms.
+根据设计，JUnit不指定测试方法调用的执行顺序。最初，方法只是按照反射API返回的顺序调用的。然而，使用JVM的顺序是不明智的，因为Java平台不指定任何特定的顺序，实际上，JDK 7返回一个更或多或少是随机的顺序。当然，良好编写的测试代码不会假设任何顺序，但有些测试可能会做出这样的假设，而预测的失败总比在某些平台上发生随机失败要好。
 
-From version 4.11, JUnit will by default use a deterministic, but not predictable, order. The following sections describe how to change the method execution order
+从版本4.11开始，JUnit默认使用确定性但不可预测的顺序。以下几节描述了如何更改方法执行顺序。
 
-## OrderWith annotation
+## OrderWith注解
 
-From version 4.13, to can specify a different method execution order via the [`@OrderWith` annotation](https://junit.org/junit4/javadoc/latest/org/junit/runner/OrderWith.html). See the example below.
+从版本4.13开始，可以通过[`@OrderWith`注解](https://junit.org/junit4/javadoc/latest/org/junit/runner/OrderWith.html)指定不同的方法执行顺序。请参见下面的示例。
 
-The parameter to `@OrderWith` is an instance of `Ordering.Factory`. JUnit provides implementations of `Ordering.Factory` in `org.junit.tests.manipulation`. Users can create their own instances of [`Ordering.Factory`](https://junit.org/junit4/javadoc/latest/org/junit/runner/manipulation/Ordering.Factory.html) to provide [`Ordering`](https://junit.org/junit4/javadoc/latest/org/junit/runner/manipulation/Ordering.html) implementations that reorder tests. Implementations of `Ordering.Factory` should have a public constructor that takes in a `Ordering.Context` (see [the Alphanumeric source code](https://github.com/junit-team/junit4/blob/main/src/main/java/org/junit/runner/manipulation/Alphanumeric.java) for an example).
+`@OrderWith`的参数是一个`Ordering.Factory`实例。JUnit在`org.junit.tests.manipulation`中提供了`Ordering.Factory`的实现。用户可以创建自己的`Ordering.Factory`实例，以提供重新排序测试的`Ordering`实现。`Ordering.Factory`的实现应该有一个公共构造函数，它接受一个`Ordering.Context`（有关示例，请参见[Alphanumeric源代码](https://github.com/junit-team/junit4/blob/main/src/main/java/org/junit/runner/manipulation/Alphanumeric.java)）。
 
-The `Ordering` class provides some static methods that simplify creation of `Ordering` instances (for example, `Ordering.shuffledBy(Random random)` will reorder the tests using the passed-in `Random` instance). The `Request` class has been updated to have a `orderWith(Ordering)` method that mirrors the older `sortWith(Comparator<Description> comparator)` method,.
+`Ordering`类提供了一些静态方法，简化了`Ordering`实例的创建（例如，`Ordering.shuffledBy(Random random)`将使用传入的`Random`实例重新排序测试）。`Request`类已更新为具有`orderWith(Ordering)`方法，该方法与旧的`sortWith(Comparator<Description> comparator)`方法相似。
 
-The `@OrderWith` annotation works with any runner that implements `Orderable`. The `ParentRunner` abstract class was been retrofitted to implement `Orderable` so the runners provided by JUnit support `@OrderWith`, and many third-party runners will support it.
+`@OrderWith`注解适用于实现`Orderable`的任何运行器。`ParentRunner`抽象类已被重新设计以实现`Orderable`，因此JUnit提供的运行器支持`@OrderWith`，并且许多第三方运行器也将支持它。
 
-
-### Example
+### 示例
 ```java
 import org.junit.Test;
 import org.junit.runner.OrderWith;
@@ -38,19 +37,19 @@ public class TestMethodOrder {
     }
 }
 ```
-Above code will execute the test methods in the order of their names, sorted in ascending order.
+上述代码将按照名称的顺序执行测试方法，按升序排序。
 
-## FixMethodOrder annotation
+## FixMethodOrder注解
 
-From version 4.11, you can change the test execution order simply annotate your test class using `@FixMethodOrder` and specify one of the available MethodSorters:
+从版本4.11开始，您可以通过在测试类上注释使用`@FixMethodOrder`，并指定可用的MethodSorters之一来更改测试执行顺序：
 
-`@FixMethodOrder(MethodSorters.JVM)`: Leaves the test methods in the order returned by the JVM. This order may vary from run to run.
+`@FixMethodOrder(MethodSorters.JVM)`: 保留测试方法按照JVM返回的顺序。此顺序可能因运行而异。
 
-`@FixMethodOrder(MethodSorters.NAME_ASCENDING)`: Sorts the test methods by method name, in lexicographic order.
+`@FixMethodOrder(MethodSorters.NAME_ASCENDING)`: 按方法名称对测试方法进行排序，按字典顺序排列。
 
-If you do no specify either `@FixMethodOrder` or `@OrderWith`, the default ordering is equivalent to `@FixMethodOrder(MethodSorters.DEFAULT)`
+如果不指定`@FixMethodOrder`或`@OrderWith`，默认排序等效于`@FixMethodOrder(MethodSorters.DEFAULT)`
 
-### Example
+### 示例
 ```java
 import org.junit.FixMethodOrder;
 import org.junit.Test;
@@ -73,4 +72,4 @@ public class TestMethodOrder {
     }
 }
 ```
-Above code will execute the test methods in the order of their names, sorted in ascending order.
+上述代码将按照名称的顺序执行测试方法，按升序排序。

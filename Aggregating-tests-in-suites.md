@@ -1,7 +1,7 @@
-Using `Suite` as a runner allows you to manually build a suite containing tests from many classes. It is the JUnit 4 equivalent of the JUnit 3.8.x `static Test suite()` method. To use it, annotate a class with `@RunWith(Suite.class)` and `@SuiteClasses(TestClass1.class, ...)`. When you run this class, it will run all the tests in all the suite classes.
+使用 `Suite` 作为运行器允许您手动构建一个包含来自多个类的测试套件。这相当于 JUnit 3.8.x 中的 `static Test suite()` 方法的 JUnit 4 等价物。要使用它，将一个类标注为 `@RunWith(Suite.class)`，并使用 `@SuiteClasses(TestClass1.class, ...)`。当您运行这个类时，它将运行所有套件类中的所有测试。
 
-## Example
-The class below is a  placeholder for the suite annotations, no other implementation is required. Note the `@RunWith` annotation, which specifies that the JUnit 4 test runner to use is `org.junit.runners.Suite` for running this particular test class. This works in conjunction with the `@Suite.SuiteClasses` annotation, which tells the Suite runner which test classes to include in this suite and in which order.
+## 示例
+下面的类仅作为套件注释的占位符，不需要其他实现。请注意 `@RunWith` 注释，它指定了在运行此特定测试类时要使用的 JUnit 4 测试运行器是 `org.junit.runners.Suite`。这与 `@Suite.SuiteClasses` 注释一起使用，告诉 Suite 运行器要在此套件中包含哪些测试类以及以什么顺序。
 
 ```java
 import org.junit.runner.RunWith;
@@ -16,7 +16,7 @@ import org.junit.runners.Suite;
 })
 
 public class FeatureTestSuite {
-  // the class remains empty,
-  // used only as a holder for the above annotations
+  // 这个类保持为空，
+  // 仅用作上述注释的容器
 }
 ```

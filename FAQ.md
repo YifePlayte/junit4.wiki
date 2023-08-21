@@ -1,230 +1,228 @@
-_JUnit is a simple, open source framework to write and run repeatable tests. It is an instance of the xUnit architecture for unit testing frameworks._
+_JUnit是一个简单的、开源的框架，用于编写和运行可重复的测试。它是xUnit架构的一个实例，用于单元测试框架。_
 
-Edited by [Mike Clark](mailto:mike@clarkware.com) (http://clarkware.com)
+由[Mike Clark](mailto:mike@clarkware.com)（http://clarkware.com）编辑
 
-Last modified on February 20, 2006
+上次修改于2006年2月20日
 
-### Table of Contents
+### 目录
 
-1. FAQ Info
- 1. Who is responsible for this FAQ?
- 2. How can I contribute to this FAQ?
- 3. Where do I get the latest version of this FAQ?
+1. 常见问题解答信息
+ 1. 谁负责这个FAQ？
+ 2. 我如何为这个FAQ做出贡献？
+ 3. 我在哪里可以获取最新版本的这个FAQ？
 
-2. Overview
- 1. What is JUnit?
- 2. Where is the JUnit home page?
- 3. Where are the JUnit mailing lists and forums?
- 4. Where is the JUnit documentation?
- 5. Where can I find articles on JUnit?
- 6. What's the latest news on JUnit?
- 7. How is JUnit licensed?
- 8. What awards has JUnit won?
+2. 概述
+ 1. 什么是JUnit？
+ 2. JUnit的主页在哪里？
+ 3. JUnit的邮件列表和论坛在哪里？
+ 4. JUnit的文档在哪里？
+ 5. 我在哪里可以找到关于JUnit的文章？
+ 6. 关于JUnit的最新消息是什么？
+ 7. JUnit的许可是什么？
+ 8. JUnit获得了哪些奖项？
 
-3. Getting Started
- 1. Where do I download JUnit?
- 2. How do I install JUnit?
- 3. How do I uninstall JUnit?
- 4. How do I ask questions?
- 5. How do I submit bugs, patches, or feature requests?
+3. 入门指南
+ 1. 我在哪里可以下载JUnit？
+ 2. 我如何安装JUnit？
+ 3. 我如何卸载JUnit？
+ 4. 我如何提问？
+ 5. 我如何提交错误、补丁或功能请求？
 
-4. Writing Tests
- 1. How do I write and run a simple test?
- 2. How do I use a test fixture?
- 3. How do I test a method that doesn't return anything?
- 4. Under what conditions should I test get() and set() methods?
- 5. Under what conditions should I not test get() and set() methods?
- 6. How do I write a test that passes when an expected exception is thrown?
- 7. How do I write a test that fails when an unexpected exception is thrown?
- 8. How do I test protected methods?
- 9. How do I test private methods?
- 10. Why does JUnit only report the first failure in a single test?
- 11. In Java 1.4, 'assert' is a keyword. Won't this conflict with JUnit's assert() method?
- 12. How do I test things that must be run in a J2EE container (e.g. servlets, EJBs)?
- 13. Do I need to write a test class for every class I need to test?
- 14. Is there a basic template I can use to create a test?
- 15. How do I write a test for an abstract class?
- 16. When are tests garbage collected?
+4. 编写测试
+ 1. 我如何编写和运行一个简单的测试？
+ 2. 我如何使用测试夹具？
+ 3. 我如何测试不返回任何内容的方法？
+ 4. 在什么条件下应该测试get()和set()方法？
+ 5. 在什么条件下不应该测试get()和set()方法？
+ 6. 我如何编写一个在抛出预期异常时通过的测试？
+ 7. 我如何编写一个在抛出意外异常时失败的测试？
+ 8. 我如何测试受保护的方法？
+ 9. 我如何测试私有方法？
+ 10. 为什么JUnit只报告单个测试中的第一个失败？
+ 11. 在Java 1.4中，“assert”是一个关键字。这不会与JUnit的assert()方法冲突吗？
+ 12. 我如何测试必须在J2EE容器中运行的事物（例如servlet、EJB）？
+ 13. 我需要为每个需要测试的类编写一个测试类吗？
+ 14. 是否有一个基本的模板可用于创建测试？
+ 15. 我如何为抽象类编写测试？
+ 16. 何时回收测试？
 
-5. Organizing Tests
- 1. Where should I put my test files?
- 2. How can I run setUp() and tearDown() code once for all of my tests?
+5. 组织测试
+ 1. 我应该把我的测试文件放在哪里？
+ 2. 如何为所有测试运行一次setUp()和tearDown()代码？
 
-6. Running Tests
- 1. What CLASSPATH settings are needed to run JUnit?
- 2. Why do I get a NoClassDefFoundError when trying to test JUnit or run the samples?
- 3. How do I run JUnit from my command window?
- 4. How do I run JUnit using Ant?
- 5. How do I use Ant to create HTML test reports?
- 6. How do I pass command-line arguments to a test execution?
- 7. Why do I get a LinkageError when using XML interfaces in my test class?
- 8. Why do I get the warning "AssertionFailedError: No tests found in XXX" when I run my test?
- 9. Why do I see "Unknown Source" in the stack trace of a test failure, rather than the source file's line number?
- 10. How do I organize all test classes in a TestSuite automatically and not use or manage a TestSuite explicitly?
+6. 运行测试
+ 1. 运行JUnit需要哪些CLASSPATH设置？
+ 2. 在测试JUnit或运行示例时，为什么会出现NoClassDefFoundError？
+ 3. 如何从命令窗口运行JUnit？
+ 4. 如何使用Ant运行JUnit？
+ 5. 如何使用Ant创建HTML测试报告？
+ 6. 如何将命令行参数传递给测试执行？
+ 7. 在使用XML接口的测试类中，为什么会出现LinkageError警告？
+ 8. 当我运行测试时，为什么会看到“Unknown Source”而不是源文件的行号的堆栈跟踪？
+ 9. 如何自动将所有测试类组织到一个TestSuite中，而不使用或管理显式的TestSuite？
 
-7. Best Practices
- 1. When should tests be written?
- 2. Do I have to write a test for everything?
- 3. How simple is 'too simple to break'?
- 4. How often should I run my tests?
- 5. What do I do when a defect is reported?
- 6. Why not just use System.out.println()?
- 7. Why not just use a debugger?
+7. 最佳实践
+ 1. 什么时候应该编写测试？
+ 2. 是否必须为每一项编写测试？
+ 3. “太简单而不会出错”的定义是什么？
+ 4. 我应该多久运行一次我的测试？
+ 5. 当有缺陷报告时，我该怎么办？
+ 6. 为什么不直接使用System.out.println()？
+ 7. 为什么不直接使用调试器？
 
-8. Miscellaneous
- 1. How do I integrate JUnit with my IDE?
- 2. How do I launch a debugger when a test fails?
- 3. Where can I find unit testing frameworks similar to JUnit for other languages?
+8. 其他
+ 1. 我如何将JUnit集成到我的IDE中？
+ 2. 当测试失败时，我如何启动调试器？
+ 3. 在其他语言中，我可以找到类似于JUnit的单元测试框架在哪里？
 
-### FAQ Info
-1. **Who is responsible for this FAQ?**
+### FAQ 信息
+1. **谁负责这个FAQ？**
 
-    The current version of this FAQ is maintained by [Mike Clark](mailto:mike@clarkware.com).
+    当前版本的这个FAQ由[Mike Clark](mailto:mike@clarkware.com)维护。
 
-    Most of the wisdom contained in this FAQ comes from the collective insights and hard-won experiences of the many good folks who participate on the JUnit mailing list and the JUnit community at large.
+    这个FAQ中的大部分智慧来自于许多在JUnit邮件列表和JUnit社区广泛参与的人们的集体见解和宝贵经验。
 
-    If you see your genius represented anywhere in this FAQ without due credit to you, please send me an email and I'll make things right.
+    如果你在这个FAQ的任何地方看到了你的创意，并且没有正确给予你信用，请发邮件给我，我会纠正这个问题。
 
-2. **How can I contribute to this FAQ?**
+2. **我如何为这个FAQ做出贡献？**
 
-    Your contributions to this FAQ are greatly appreciated! The JUnit community thanks you in advance.
+    对于这个FAQ的您的贡献非常受欢迎！JUnit社区提前感谢您。
 
-    To contribute to this FAQ, simply write a JUnit-related question and answer, then send the unformatted text to [Mike Clark](mailto:mike@clarkware.com). Corrections to this FAQ are always appreciated, as well.
+    要为这个FAQ做出贡献，只需编写一个与JUnit相关的问题和答案，然后将未格式化的文本发送给[Mike Clark](mailto:mike@clarkware.com)。对于这个FAQ的任何修正也都会被欢迎。
 
-    No reasonable contribution will be denied. Your name will always appear along with any contribution you make.
+    不会拒绝任何合理的贡献。您的名字将始终与您的贡献一同显示。
 
-3. **Where do I get the latest version of this FAQ?**
+3. **我在哪里可以获取最新版本的这个FAQ？**
 
-    The master copy of this FAQ is available at <http://junit.sourceforge.net/doc/faq/faq.htm>.
+    这个FAQ的主要副本可以在 <http://junit.sourceforge.net/doc/faq/faq.htm> 找到。
 
-    The JUnit distribution also includes this FAQ in the doc directory.
+    JUnit发行版还将这个FAQ包含在doc目录中。
 
-### Overview
+### 概述
 
-1. **What is JUnit?**
+1. **什么是JUnit？**
 
-    JUnit is a simple, open source framework to write and run repeatable tests. It is an instance of the xUnit architecture for unit testing frameworks. JUnit features include:
-        Assertions for testing expected results
-        Test fixtures for sharing common test data
-        Test runners for running tests
+    JUnit是一个简单的、开源的框架，用于编写和运行可重复的测试。它是xUnit架构的一个实例，用于单元测试框架。JUnit的特点包括：
+        用于测试预期结果的断言
+        用于共享常见测试数据的测试夹具
+        用于运行测试的测试运行器
 
-    JUnit was originally written by Erich Gamma and Kent Beck.
+    JUnit最初是由Erich Gamma和Kent Beck编写的。
 
-2. **Where is the JUnit home page?**
+2. **JUnit的主页在哪里？**
 
-    The official JUnit home page is <http://junit.org>.
+    官方的JUnit主页位于 <http://junit.org>。
 
-3. **Where are the JUnit mailing lists and forums?**
+3. **JUnit的邮件列表和论坛在哪里？**
 
-    There are 3 mailing lists dedicated to everything JUnit:
+    有三个专门关于JUnit的邮件列表：
 
-* [JUnit user list](http://groups.yahoo.com/group/junit/). (Search it for answers to frequently asked questions not included here.)
-* JUnit announcements (Link was to: <http://lists.sourceforge.net/lists/listinfo/junit-announce>)
-* JUnit developer list (Link was to: <http://lists.sourceforge.net/lists/listinfo/junit-devel>)
+* [JUnit用户列表](http://groups.yahoo.com/group/junit/)。（在其中搜索以获取这里没有包含的常见问题的答案。）
+* JUnit公告列表（链接： <http://lists.sourceforge.net/lists/listinfo/junit-announce>）
+* JUnit开发者列表（链接： <http://lists.sourceforge.net/lists/listinfo/junit-devel>）
 
-4. **Where is the JUnit documentation?**
+4. **JUnit的文档在哪里？**
 
-    The following documents are included in the JUnit distribution in the doc directory:
+    以下文档包含在JUnit发行版的doc目录中：
 
-* JUnit Test Infected: Programmers Love Writing Tests (Old link: <http://junit.sourceforge.net/doc/testinfected/testing.htm>)
-* JUnit Cookbook (Old link: <http://junit.sourceforge.net/doc/cookbook/cookbook.htm>)
-* JUnit - A Cook's Tour (Old link: <http://junit.sourceforge.net/doc/cookstour/cookstour.htm>)
-* JUnit FAQ (Old link: <http://junit.sourceforge.net/doc/faq/faq.htm>)
+* JUnit测试受感染的：程序员喜欢编写测试（旧链接： <http://junit.sourceforge.net/doc/testinfected/testing.htm>）
+* JUnit烹饪书（旧链接： <http://junit.sourceforge.net/doc/cookbook/cookbook.htm>）
+* JUnit - A Cook's Tour（旧链接： <http://junit.sourceforge.net/doc/cookstour/cookstour.htm>）
+* JUnit常见问题解答（旧链接： <http://junit.sourceforge.net/doc/faq/faq.htm>）
 
-5. **Where can I find articles on JUnit?**
+5. **我在哪里可以找到关于JUnit的文章？**
 
-    The JUnit home page maintains a list of JUnit articles. (Dead link: <http://www.junit.org/news/article/index.htm>)
+    JUnit主页维护了一个关于JUnit文章的列表。（链接已失效：<http://www.junit.org/news/article/index.htm>）
 
-6. **What's the latest news on JUnit?**
+6. **关于JUnit的最新消息是什么？**
 
-    The JUnit home page publishes the latest JUnit news. (Dead link: <http://www.junit.org/news/index.htm>)
+    JUnit主页发布了关于JUnit的最新消息。（链接已失效：<http://www.junit.org/news/index.htm>）
 
-7. **How is JUnit licensed?**
+7. **JUnit的许可是什么？**
 
-    JUnit is [Open Source Software](http://www.opensource.org/), released under the [Eclipse Public License Version 1.0](http://opensource.org/licenses/eclipse-1.0.html) and hosted on [GitHub](https://github.com/junit-team/junit4/).
+    JUnit是[开源软件](http://www.opensource.org/)，根据[Eclipse Public License Version 1.0](http://opensource.org/licenses/eclipse-1.0.html)发布，并托管在[GitHub](https://github.com/junit-team/junit4/)上。
 
-8. **What awards has JUnit won?**
+8. **JUnit获得了哪些奖项？**
 
-* [2002 JavaWorld Editors' Choice Awards (ECA)](http://www.javaworld.com/javaworld/jw-03-2002/jw-0326-awards.html)  
-        Best Java Performance Monitoring/Testing Tool
+* [2002年JavaWorld编辑选择奖（ECA）](http://www.javaworld.com/javaworld/jw-03-2002/jw-0326-awards.html)
+        最佳Java性能监控/测试工具
 
-* [2001 JavaWorld Editors' Choice Awards (ECA)](http://www.javaworld.com/javaworld/jw-06-2001/j1-01-awards.html)  
-        Best Java Performance Monitoring/Testing Tool
+* [2001年JavaWorld编辑选择奖（ECA）](http://www.javaworld.com/javaworld/jw-06-2001/j1-01-awards.html)
+        最佳Java性能监控/测试工具
 
-### Getting Started
+### 入门指南
 
-1. **Where do I download JUnit?**
+1. **我在哪里可以下载JUnit？**
 
-    The latest version of JUnit is available on SourceForge. (Old link: <http://sourceforge.net/project/showfiles.php?group_id=15278>) (Needs link: <https://github.com/junit-team/junit4/wiki/Download-and-Install>)
+    最新版本的JUnit可在SourceForge上获取。 (旧链接: <http://sourceforge.net/project/showfiles.php?group_id=15278>) (需要链接: <https://github.com/junit-team/junit4/wiki/Download-and-Install>)
 
-2. **How do I install JUnit?**
+2. **我如何安装JUnit？**
 
-        First, _download_(needs link: <https://github.com/junit-team/junit4/wiki/Download-and-Install>) the latest version of JUnit, referred to below as 'junit.zip'.
+        首先，_下载_ (需要链接: <https://github.com/junit-team/junit4/wiki/Download-and-Install>) 最新版本的JUnit，下面称为'junit.zip'。
 
-        Then install JUnit on your platform of choice:
+        然后在您选择的平台上安装JUnit：
 
         Windows
 
-        To install JUnit on Windows, follow these steps:
+        在Windows上安装JUnit，请按照以下步骤进行：
 
-            Unzip the junit.zip distribution file to a directory referred to as %JUNIT_HOME%.
-            Add JUnit to the classpath:
+            将junit.zip分发文件解压缩到一个称为%JUNIT_HOME%的目录中。
+            将JUnit添加到类路径：
 
             set CLASSPATH=%CLASSPATH%;%JUNIT_HOME%\junit.jar
 
-        Unix (bash)
+        Unix（bash）
 
-        To install JUnit on Unix, follow these steps:
+        在Unix上安装JUnit，请按照以下步骤进行：
 
-            Unzip the junit.zip distribution file to a directory referred to as $JUNIT_HOME.
-
-            Add JUnit to the classpath:
+            将junit.zip分发文件解压缩到一个称为$JUNIT_HOME的目录中。
+            将JUnit添加到类路径：
 
             export CLASSPATH=$CLASSPATH:$JUNIT_HOME/junit.jar
 
-        (Optional) Unzip the $JUNIT_HOME/src.jar file.
+        （可选）解压缩$JUNIT_HOME/src.jar文件。
 
-        Test the installation by running the sample tests distributed with JUnit. Note that the sample tests are located in the installation directory directly, not the junit.jar file. Therefore, make sure that the JUnit installation directory is on your CLASSPATH. Then simply type:
+        通过运行JUnit附带的示例测试来测试安装。请注意，示例测试位于安装目录中，而不是junit.jar文件中。因此，请确保JUnit安装目录位于您的CLASSPATH上。然后只需键入：
 
             java org.junit.runner.JUnitCore org.junit.tests.AllTests 
 
-        All the tests should pass with an "OK" message.
+        所有测试都应该通过，并显示"OK"消息。
 
-        If the tests don't pass, verify that junit.jar is in the CLASSPATH.
+        如果测试未通过，请验证junit.jar是否在CLASSPATH中。
 
-        Finally, read the documentation.
+        最后，阅读文档。
 
-3. **How do I uninstall JUnit?**
+3. **我如何卸载JUnit？**
 
-        Delete the directory structure where you unzipped the JUnit distribution.
+        删除您解压缩JUnit分发的目录结构。
 
-        Remove junit.jar from the CLASSPATH.
+        从CLASSPATH中删除junit.jar。
 
-    JUnit does not modify the registry so simply removing all the files will fully uninstall it.
+    JUnit不会修改注册表，因此只需删除所有文件即可完全卸载它。
 
-4. **How do I ask questions?**
+4. **我如何提问？**
 
-    Questions that are not answered in the FAQ or in the documentation should be posted to the jGuru discussion forum or the JUnit user mailing list.
+    如果FAQ或文档中没有回答的问题，请在jGuru讨论论坛或JUnit用户邮件列表上发布问题。
 
-    Please stick to technical issues on the discussion forum and mailing lists. Keep in mind that these are public, so do not include any confidental information in your questions!
+    在讨论论坛和邮件列表上请限制问题在技术范围内。请记住这些是公开的，因此请勿在问题中包含任何机密信息！
 
-    You should also read "How to ask questions the smart way" by Eric Raymond before participating in the discussion forum and mailing lists.
+    在参与讨论论坛和邮件列表之前，请先阅读Eric Raymond的“How to ask questions the smart way”。
 
-    NOTE:
-    Please do NOT submit bugs, patches, or feature requests to the discussion forum or mailing lists.
-    Refer instead to "How do I submit bugs, patches, or feature requests?".
+    注意：
+    请不要将错误、补丁或功能请求提交到讨论论坛或邮件列表中。
+    请参考“我如何提交错误、补丁或功能请求？”。
 
-5. **How do I submit bugs, patches, or feature requests?**
+5. **我如何提交错误、补丁或功能请求？**
 
-    JUnit celebrates programmers testing their own software. In this spirit, bugs, patches, and feature requests that include JUnit tests have a better chance of being addressed than those without.
+    JUnit鼓励程序员测试自己的软件。秉承这一精神，包含JUnit测试的错误、补丁和功能请求有更大的机会得到解决，而没有测试的则可能不那么容易。
 
-    JUnit is hosted on SourceForge. Please use the tools provided by SourceForge for your submissions.
+    JUnit托管在SourceForge上。请使用SourceForge提供的工具提交您的反馈。
 
-### Writing Tests
+### 编写测试
 
-1. **How do I write and run a simple test?**
+1. **我如何编写和运行简单的测试？**
 
-	Create a class:
+	创建一个类：
 
 		package junitfaq;
 
@@ -235,7 +233,7 @@ Last modified on February 20, 2006
 
 		public class SimpleTest {
 
-	Write a test method (annotated with `@Test`) that asserts expected results on the object under test:
+	编写一个测试方法（用`@Test`注解标记），在被测试对象上断言预期结果：
 
 		@Test
 		public void testEmptyCollection() {
@@ -243,33 +241,30 @@ Last modified on February 20, 2006
 			assertTrue(collection.isEmpty());
 		}
 
-
-	If you are running your JUnit 4 tests with a JUnit 3.x runner, write a suite() method that uses the JUnit4TestAdapter class to create a suite containing all of your test methods:
+	如果你使用JUnit 3.x运行器运行JUnit 4测试，在`suite()`方法中使用JUnit4TestAdapter类编写一个方法，以创建包含所有测试方法的测试套件：
 
 		public static junit.framework.Test suite() {
 			return new junit.framework.JUnit4TestAdapter(SimpleTest.class);
 		}
 
-
-	Although writing a `main()` method to run the test is much less important with the advent of IDE runners, it's still possible:
+	尽管随着IDE运行器的出现，编写一个`main()`方法来运行测试已经不那么重要了，但仍然是可能的：
 
 		public static void main(String args[]) {
 		  org.junit.runner.JUnitCore.main("junitfaq.SimpleTest");
 		}
 	  }
 
+	运行测试：
 
-	Run the test:
-
-	To run the test from the console, type:
+	要从控制台运行测试，请键入：
 
 		java org.junit.runner.JUnitCore junitfaq.SimpleTest
 
-	To run the test with the test runner used in main(), type:
+	要使用`main()`中使用的测试运行器运行测试，请键入：
 
 		java junitfaq.SimpleTest
 
-	The passing test results in the following textual output:
+	通过以下文本输出可看到测试通过的结果：
 
 				.
 		Time: 0
@@ -277,18 +272,17 @@ Last modified on February 20, 2006
 		OK (1 tests)
 
 
-2. **How do I use a test fixture?**
+2. **我如何使用测试夹具？**
 
-    (Submitted by: Jeff Nielsen)
+    （由Jeff Nielsen提交）
 
-    A test fixture is useful if you have two or more tests for a common set of objects. Using a test fixture avoids duplicating the code necessary to initialize (and cleanup) the common objects.
+    如果您对一组共同的对象有两个或多个测试，那么测试夹具非常有用。使用测试夹具可以避免重复编写初始化（和清理）共同对象所需的代码。
 
-    Tests can use the objects (variables) in a test fixture, with each test invoking different methods on objects in the fixture and asserting different expected results. Each test runs in its own test fixture to isolate tests from the changes made by other tests. That is, tests don't share the state of objects in the test fixture. Because the tests are isolated, they can be run in any order.
+    测试可以使用测试夹具中的对象（变量），每个测试在夹具中调用不同的对象方法，并断言不同的预期结果。每个测试在自己的测试夹具中运行，以将测试与其他测试所做的更改隔离开。也就是说，测试不共享测试夹具中对象的状态。由于测试是隔离的，因此它们可以以任何顺序运行。
 
-    To create a test fixture, declare instance variables for the common objects. Initialize these objects in a public void method annotated with @Before. The JUnit framework automatically invokes any @Before methods before each test is run.
+    要创建一个测试夹具，为共同的对象声明实例变量。在一个带有`@Before`注解的公共void方法中初始化这些对象。JUnit框架在运行每个测试之前自动调用任何`@Before`方法。
 
-    The following example shows a test fixture with a common Collection object.
-
+    下面的示例展示了一个带有共同Collection对象的测试夹具。
 
         package junitfaq;
 
@@ -310,26 +304,23 @@ Last modified on February 20, 2006
                 assertTrue(collection.isEmpty());
             }
 
-
             @Test
             public void testOneItemCollection() {
                 collection.add("itemA");
                 assertEquals(1, collection.size());
             }
         }
-          
 
-    Given this test, the methods might execute in the following order:
+    对于这个测试，方法可能按以下顺序执行：
 
         setUp()
         testEmptyCollection()
         setUp()
         testOneItemCollection()
 
-    The ordering of test-method invocations is not guaranteed, so testOneItemCollection() might be executed before testEmptyCollection(). But it doesn't matter, because each method gets its own instance of the collection.
+    测试方法调用的顺序是不保证的，所以`testOneItemCollection()`可能在`testEmptyCollection()`之前执行。但是这没关系，因为每个方法都获得自己的collection实例。
 
-    Although JUnit provides a new instance of the fixture objects for each test method, if you allocate any external resources in a @Before method, you should release them after the test runs by annotating a method with @After. The JUnit framework automatically invokes any @After methods after each test is run. For example:
-
+    尽管JUnit为每个测试方法提供了夹具对象的新实例，但如果您在`@Before`方法中分配了任何外部资源，您应该通过在一个带有`@After`注解的方法中释放它们，来在测试运行后释放它们。JUnit框架在每次测试运行后自动调用任何`@After`方法。例如：
 
         package junitfaq;
 
@@ -356,25 +347,21 @@ Last modified on February 20, 2006
                 ...
             }
         }
-          
 
-    With this test, the methods will execute in the following order:
-
+    对于这个测试，方法将按以下顺序执行：
 
         createOutputFile()
         testSomethingWithFile()
         deleteOutputFile()
                 
 
-3. **How do I test a method that doesn't return anything?**
+3. **我如何测试不返回任何内容的方法？**
 
-    (Submitted by: Dave Astels)
+    （由Dave Astels提交）
 
-    Often if a method doesn't return a value, it will have some side effect. Actually, if it doesn't return a value AND doesn't have a side effect, it isn't doing anything.
+    很多时候，如果一个方法不返回值，它可能会有一些副作用。实际上，如果它既不返回值又没有副作用，那么它就什么都没做。
 
-    There may be a way to verify that the side effect actually occurred as expected. For example, consider the add() method in the Collection classes. There are ways of verifying that the side effect happened (i.e. the object was added). You can check the size and assert that it is what is expected:
-
-
+    可能有一种方法来验证副作用是否按预期发生。例如，考虑Collection类中的add()方法。有一些方法可以验证副作用是否发生（即对象已添加）。您可以检查大小并断言它是否符合预期：
 
         @Test
         public void testCollectionAdd() {
@@ -385,36 +372,34 @@ Last modified on February 20, 2006
             collection.add("itemB");
             assertEquals(2, collection.size());
         }
-          
 
-    Another approach is to make use of MockObjects.
+    另一种方法是使用MockObjects。
 
-    A related issue is to design for testing. For example, if you have a method that is meant to output to a file, don't pass in a filename, or even a FileWriter. Instead, pass in a Writer. That way you can pass in a StringWriter to capture the output for testing purposes. Then you can add a method (e.g. writeToFileNamed(String filename)) to encapsulate the FileWriter creation.
+    一个相关的问题是进行测试设计。例如，如果您有一个用于输出到文件的方法，请不要传入文件名，甚至不要传入FileWriter。相反，传入一个Writer。这样，您可以传入一个StringWriter来捕获输出以进行测试。然后，您可以添加一个方法（例如writeToFileNamed(String filename)）来封装FileWriter的创建。
 
-4. **Under what conditions should I test get() and set() methods?**
+4. **在什么条件下应该测试get()和set()方法？**
 
-    Unit tests are intended to alleviate fear that something might break. If you think a get() or set() method could reasonably break, or has in fact contributed to a defect, then by all means write a test.
+    单元测试的目的是减少可能引发问题的恐惧感。如果您认为get()或set()方法可能会出现问题，或者实际上已经导致了缺陷，那么无论如何都应该编写测试。
 
-    In short, test until you're confident. What you choose to test is subjective, based on your experiences and confidence level. Remember to be practical and maximize your testing investment.
+    简而言之，测试直到您感到自信为止。您选择要测试的内容是主观的，基于您的经验和信心水平。请记住要务实并最大化您的测试投入。
 
-    Refer also to "How simple is 'too simple to break'?".
+    还请参考“多简单才会不容易出错？”。
 
-5. **Under what conditions should I not test get() and set() methods?**
+5. **在什么条件下不应该测试get()和set()方法？**
 
-    (Submitted by: J. B. Rainsberger)
+    （由J. B. Rainsberger提交）
 
-    Most of the time, get/set methods just can't break, and if they can't break, then why test them? While it is usually better to test more, there is a definite curve of diminishing returns on test effort versus "code coverage". Remember the maxim: "Test until fear turns to boredom."
+    大部分情况下，get/set方法几乎不会出错，如果它们几乎不会出错，那么为什么要测试它们呢？尽管通常情况下测试越多越好，但测试工作量与“代码覆盖率”之间存在明显的递减回报曲线。请记住这个格言：“测试直到恐惧变成无聊为止。”
 
-    Assume that the getX() method only does "return x;" and that the setX() method only does "this.x = x;". If you write this test:
+    假设getX()方法只执行“return x;”，而setX()方法只执行“this.x = x;”。如果您编写以下测试：
 
         @Test
         public void testGetSetX() {
             setX(23);
             assertEquals(23, getX());
         }
-              
 
-    then you are testing the equivalent of the following:
+    那么您在测试等同于以下内容：
 
         @Test
         public void testGetSetX() {
@@ -422,43 +407,37 @@ Last modified on February 20, 2006
             assertEquals(23, x);
         }
 
-    or, if you prefer,
+    或者，如果您愿意：
 
         @Test
         public void testGetSetX() {
             assertEquals(23, 23);
         }
 
-    At this point, you are testing the Java compiler, or possibly the interpreter, and not your component or application. There is generally no need for you to do Java's testing for them.
+    在这一点上，您正在测试Java编译器，或可能是解释器，而不是您的组件或应用程序。通常情况下，您不需要为Java做测试。
 
-    If you are concerned about whether a property has already been set at the point you wish to call getX(), then you want to test the constructor, and not the getX() method. This kind of test is especially useful if you have multiple constructors:
+    如果您关心在调用getX()方法的时候属性是否已经设置过，那么您应该测试构造函数，而不是getX()方法。如果有多个构造函数，这种类型的测试特别有用：
 
         @Test
         public void testCreate() {
             assertEquals(23, new MyClass(23).getX());
         }
-              
 
-6. **How do I write a test that passes when an expected exception is thrown?**
+6. **我如何编写一个在抛出预期异常时通过的测试？**
 
-    Add the optional expected attribute to the @Test annotation. The following is an example test that passes when the expected IndexOutOfBoundsException is raised:
+    在`@Test`注解中添加可选的`expected`属性。以下是一个示例测试，当抛出预期的`IndexOutOfBoundsException`时会通过：
 
-
-
-        @Test(expected=IndexOutOfBoundsException.class)
+        @Test(expected = IndexOutOfBoundsException.class)
         public void testIndexOutOfBoundsException() {
             ArrayList emptyList = new ArrayList();
-    	Object o = emptyList.get(0);
+            Object o = emptyList.get(0);
         }
-          
 
-7. **How do I write a test that fails when an unexpected exception is thrown?**
+7. **我如何编写一个在抛出意外异常时失败的测试？**
 
-    Declare the exception in the throws clause of the test method and don't catch the exception within the test method. Uncaught exceptions will cause the test to fail with an error.
+    在测试方法的`throws`子句中声明异常，并且不要在测试方法内部捕获异常。未捕获的异常会导致测试失败并显示错误。
 
-    The following is an example test that fails when the IndexOutOfBoundsException is raised:
-
-
+    以下是一个示例测试，当抛出`IndexOutOfBoundsException`时会失败：
 
         @Test
         public void testIndexOutOfBoundsExceptionNotRaised() 
@@ -467,57 +446,53 @@ Last modified on February 20, 2006
             ArrayList emptyList = new ArrayList();
             Object o = emptyList.get(0);
         }
-          
 
-8. **How do I test protected methods?**
+8. **我如何测试受保护的方法？**
 
-    Place your tests in the same package as the classes under test.
+    将测试放在与被测试类相同的包中。
 
-    Refer to "Where should I put my test files?" for examples of how to organize tests for protected method access.
+    参考“我应该把测试文件放在哪里？”以获取有关如何组织受保护方法访问测试的示例。
 
-9. **How do I test private methods?**
+9. **我如何测试私有方法？**
 
-    Testing private methods may be an indication that those methods should be moved into another class to promote reusability.
+    测试私有方法可能表明这些方法应该移到另一个类中，以促进可重用性。
 
-    But if you must...
+    但是如果您必须...
 
-    If you are using JDK 1.3 or higher, you can use reflection to subvert the access control mechanism with the aid of the PrivilegedAccessor. For details on how to use it, read this article.
+    如果您使用的是JDK 1.3或更高版本，您可以使用反射来绕过访问控制机制，借助`PrivilegedAccessor`。有关如何使用它的详细信息，请阅读这篇文章。
 
-10. **Why does JUnit only report the first failure in a single test?**
+10. **为什么JUnit在单个测试中只报告第一个失败？**
 
-    (Submitted by: J. B. Rainsberger)
+    （由J. B. Rainsberger提交）
 
-    Reporting multiple failures in a single test is generally a sign that the test does too much, compared to what a unit test ought to do. Usually this means either that the test is really a functional/acceptance/customer test or, if it is a unit test, then it is too big a unit test.
+    在单个测试中报告多个失败通常是测试做得过多的一个迹象，与单元测试应该做的内容相比。通常这意味着测试实际上是一个功能/验收/客户测试，或者如果它是一个单元测试，那么它就是一个太大的单元测试。
 
-    JUnit is designed to work best with a number of small tests. It executes each test within a separate instance of the test class. It reports failure on each test. Shared setup code is most natural when sharing between tests. This is a design decision that permeates JUnit, and when you decide to report multiple failures per test, you begin to fight against JUnit. This is not recommended.
+    JUnit 最适合使用许多小测试。它在测试类的不同实例中执行每个测试，并对每个测试报告失败。共享的设置代码在共享测试之间是最自然的。这是贯穿JUnit的设计决策，当您决定在每个测试中报告多个失败时，您就开始与JUnit对抗。这是不推荐的。
 
-    Long tests are a design smell and indicate the likelihood of a design problem. Kent Beck is fond of saying in this case that "there is an opportunity to learn something about your design." We would like to see a pattern language develop around these problems, but it has not yet been written down.
+    长时间的测试是一个设计问题的征兆，表明可能存在设计问题。在这种情况下，肯特·贝克（Kent Beck）喜欢说“这是一个了解设计的机会。”我们希望在这些问题周围形成一种模式语言，但它尚未写下来。
 
-    Finally, note that a single test with multiple assertions is isomorphic to a test case with multiple tests:
+    最后，请注意，具有多个断言的单个测试与具有多个测试的测试用例是同构的：
 
-    One test method, three assertions:
-
+    一个测试方法，三个断言：
 
         public class MyTestCase {
             @Test
             public void testSomething() {
-                // Set up for the test, manipulating local variables
+                // 为测试设置，操作本地变量
                 assertTrue(condition1);
                 assertTrue(condition2);
                 assertTrue(condition3);
             }
         }
-              
 
-    Three test methods, one assertion each:
-
+    三个测试方法，每个一个断言：
 
         public class MyTestCase {
-            // Local variables become instance variables
+            // 本地变量变为实例变量
 
             @Before
             public void setUp() {
-                // Set up for the test, manipulating instance variables
+                // 为测试设置，操作实例变量
             }
             
             @Test
@@ -535,42 +510,38 @@ Last modified on February 20, 2006
                 assertTrue(condition3);
             }
         }
-              
 
-    The resulting tests use JUnit's natural execution and reporting mechanism and, failure in one test does not affect the execution of the other tests. You generally want exactly one test to fail for any given bug, if you can manage it.
+    得到的测试使用了JUnit的自然执行和报告机制，并且一个测试的失败不会影响其他测试的执行。通常情况下，您希望对于任何给定的错误，只有一个测试会失败，如果您可以管理的话。
 
-11. **In Java 1.4, assert is a keyword. Won't this conflict with JUnit's assert() method?**
+11. **在Java 1.4中，assert是一个关键字。这不会与JUnit的assert()方法冲突吗？**
 
-    JUnit 3.7 deprecated assert() and replaced it with assertTrue(), which works exactly the same way.
+    JUnit 3.7弃用了`assert()`方法，并将其替换为`assertTrue()`方法，其工作方式完全相同。
 
-    JUnit 4 is compatible with the assert keyword. If you run with the -ea JVM switch, assertions that fail will be reported by JUnit.
+    JUnit 4与`assert`关键字兼容。如果使用 `-ea` JVM开关运行，失败的断言将由JUnit报告。
 
-12. **How do I test things that must be run in a J2EE container (e.g. servlets, EJBs)?**
+12. **如何测试必须在J2EE容器中运行的组件（例如servlet，EJB）？**
 
-    Refactoring J2EE components to delegate functionality to other objects that don't have to be run in a J2EE container will improve the design and testability of the software.
+    将J2EE组件重构为委派功能给不必在J2EE容器中运行的其他对象，将会改善软件的设计和可测试性。
 
-    Cactus is an open source JUnit extension that can be used to test J2EE components in their natural environment.
+    Cactus是一个开源的JUnit扩展，可用于在其自然环境中测试J2EE组件。
 
-13. **Do I need to write a test class for every class I need to test?**
+13. **我需要为每个需要测试的类编写一个测试类吗？**
 
-    (Submitted by: J. B. Rainsberger)
+    （由J. B. Rainsberger提交）
 
-    No. It is a convention to start with one test class per class under test, but it is not necessary.
+    不需要。起初，每个被测试类通常会对应一个测试类，但这并非必须。
 
-    Test classes only provide a way to organize tests, nothing more. Generally you will start with one test class per class under test, but then you may find that a small group of tests belong together with their own common test fixture.[1] In this case, you may move those tests to a new test class. This is a simple object-oriented refactoring: separating responsibilities of an object that does too much.
+    测试类只是提供了一种组织测试的方式，不再有其他作用。通常，您会为每个被测试类创建一个测试类，但后来您可能会发现一小组测试彼此之间具有共同的测试装置而应该放在一起。在这种情况下，您可以将这些测试移到一个新的测试类中。这是一个简单的面向对象的重构：分离做太多事情的对象的职责。
 
-    Another point to consider is that the TestSuite is the smallest execution unit in JUnit: you cannot execute anything smaller than a TestSuite at one time without changing source code. In this case, you probably do not want to put tests in the same test class unless they somehow "belong together". If you have two groups of tests that you think you'd like to execute separately from one another, it is wise to place them in separate test classes.
+    另一个需要考虑的问题是，TestSuite是JUnit中的最小执行单位：如果不更改源代码，您无法一次执行比TestSuite更小的内容。在这种情况下，除非这些测试彼此之间“属于一起”，否则可能不希望将测试放在同一个测试类中。如果您有两组测试，您认为希望将它们分别执行，那么将它们放在不同的测试类中是明智的。
 
-    [1] A test fixture is a common set of test data and collaborating objects shared by many tests. Generally they are implemented as instance variables in the test class.
+14. **是否有一个基本的模板可用于创建测试？**
 
-14. **Is there a basic template I can use to create a test?**
+    （由Eric Armstrong提交）
 
-    (Submitted by: Eric Armstrong)
+    以下模板是一个很好的起点。复制/粘贴并根据您的编码风格编辑这些模板。
 
-    The following templates are a good starting point. Copy/paste and edit these templates to suit your coding style.
-
-    SampleTest is a basic test template:
-
+    SampleTest 是一个基本的测试模板：
 
         import org.junit.*;
         import static org.junit.Assert.*;
@@ -580,8 +551,8 @@ Last modified on February 20, 2006
             private java.util.List emptyList;
 
             /**
-             * Sets up the test fixture. 
-             * (Called before every test case method.)
+             * 设置测试装置。
+             * （在每个测试用例方法之前调用。）
              */
             @Before
             public void setUp() {
@@ -589,8 +560,8 @@ Last modified on February 20, 2006
             }
 
             /**
-             * Tears down the test fixture. 
-             * (Called after every test case method.)
+             * 拆除测试装置。
+             * （在每个测试用例方法之后调用。）
              */
             @After
             public void tearDown() {
@@ -599,7 +570,7 @@ Last modified on February 20, 2006
             
             @Test
             public void testSomeBehavior() {
-                assertEquals("Empty list should have 0 elements", 0, emptyList.size());
+                assertEquals("空列表应该有0个元素", 0, emptyList.size());
             }
 
             @Test(expected=IndexOutOfBoundsException.class)
@@ -607,40 +578,38 @@ Last modified on February 20, 2006
                 Object o = emptyList.get(0);
             }
         }
-              
 
-15. **How do I write a test for an abstract class?**
+15. **如何为抽象类编写测试？**
 
-    Refer to http://c2.com/cgi/wiki?AbstractTestCases.
+    参考http://c2.com/cgi/wiki?AbstractTestCases。
 
-16. **When are tests garbage collected?**
+16. **测试何时进行垃圾回收？**
 
-    (Submitted by: Timothy Wall and Kent Beck)
+    （由Timothy Wall和Kent Beck提交）
 
-    By design, the tree of Test instances is built in one pass, then the tests are executed in a second pass. The test runner holds strong references to all Test instances for the duration of the test execution. This means that for a very long test run with many Test instances, none of the tests may be garbage collected until the end of the entire test run.
+    根据设计，Test实例的树在第一遍构建，然后在第二遍执行测试。测试运行器在整个测试执行期间都会持有对所有Test实例的强引用。这意味着在拥有许多Test实例的长时间测试运行中，直到整个测试运行结束之前，可能没有一个测试可以被垃圾回收。
 
-    Therefore, if you allocate external or limited resources in a test, you are responsible for freeing those resources. Explicitly setting an object to null in the tearDown() method, for example, allows it to be garbage collected before the end of the entire test run.
+    因此，如果在测试中分配了外部或有限的资源，您需要负责释放这些资源。例如，在tearDown()方法中显式地将对象设置为null，可以使其在整个测试运行结束之前进行垃圾回收。
 
-### Organizing Tests
+### 组织测试
 
-1. **Where should I put my test files?**
+1. **我应该把测试文件放在哪里？**
 
-    You can place your tests in the same package and directory as the classes under test.
+   您可以将测试文件放置在与被测试类相同的包和目录中。
 
-    For example:
+   例如：
 
         src
            com
               xyz
                  SomeClass.java
-                 SomeClassTest.java	 
-              
+                 SomeClassTest.java
 
-    While adequate for small projects, many developers feel that this approach clutters the source directory, and makes it hard to package up client deliverables without also including unwanted test code, or writing unnecessarily complex packaging tasks.
+   虽然这对于小型项目来说已经足够，但许多开发人员认为这种方法会让源代码目录变得杂乱，而且在不包含不必要的测试代码或者编写不必要复杂的打包任务的情况下，很难将客户交付成果进行打包。
 
-    An arguably better way is to place the tests in a separate parallel directory structure with package alignment.
+   更好的方法可能是将测试放置在一个单独的并行目录结构中，并进行包对齐。
 
-    For example:
+   例如：
 
         src
            com
@@ -649,24 +618,21 @@ Last modified on February 20, 2006
         test
            com
               xyz
-                 SomeClassTest.java	 
-              
+                 SomeClassTest.java
 
-    These approaches allow the tests to access to all the public and package visible methods of the classes under test.
+   这两种方法都允许测试代码访问被测试类的所有公共和包内可见方法。
 
-    Some developers have argued in favor of putting the tests in a sub-package of the classes under test (e.g. com.xyz.test). The author of this FAQ sees no clear advantage to adopting this approach and believes that said developers also put their curly braces on the wrong line. :-)
+   有些开发人员提议将测试放置在被测试类的子包中（例如com.xyz.test）。不过本FAQ的作者认为，这种做法并没有明显的优势，而且他认为那些提议这样做的开发人员可能在代码中的花括号上下错位了。 :-)
 
-2. **How can I run setUp() and tearDown() code once for all of my tests?**
+2. **如何为所有测试运行一次的setUp()和tearDown()代码？**
 
-    The desire to do this is usually a symptom of excessive coupling in your design. If two or more tests must share the same test fixture state, then the tests may be trying to tell you that the classes under test have some undesirable dependencies.
+   对于所有测试运行一次的setUp()和tearDown()代码的需求通常意味着设计存在过度耦合。如果两个或多个测试必须共享相同的测试环境状态，那么这可能表明被测试类存在一些不合理的依赖关系。
 
-    Refactoring the design to further decouple the classes under test and eliminate code duplication is usually a better investment than setting up a shared test fixture.
+   通过重构设计，进一步减少被测试类的耦合，并消除代码冗余，通常比共享测试环境更有价值。
 
-    But if you must...
+   但是如果您确实需要...
 
-    You can add a @BeforeClass annotation to a method to be run before all the tests in a class, and a @AfterClass annotation to a method to be run after all the tests in a class. Here's an example:
-
-
+   您可以在方法上添加@BeforeClass注解，以便在类中的所有测试之前运行一次，也可以在方法上添加@AfterClass注解，以便在类中的所有测试之后运行一次。以下是一个示例：
 
         package junitfaq;
 
@@ -680,12 +646,12 @@ Last modified on February 20, 2006
     	
             @BeforeClass
             public static void oneTimeSetUp() {
-                // one-time initialization code        
+                // 一次性初始化代码        
             }
 
             @AfterClass
             public static void oneTimeTearDown() {
-                // one-time cleanup code
+                // 一次性清理代码
             }
 
             @Before
@@ -709,10 +675,8 @@ Last modified on February 20, 2006
                 assertEquals(1, collection.size());
             }
         }
-          
-
-    Given this test, the methods will execute in the following order:
-
+        
+   给定这个测试，方法将按以下顺序执行：
 
         oneTimeSetUp()
         setUp()
@@ -722,57 +686,47 @@ Last modified on February 20, 2006
         testOneItemCollection()
         tearDown()
         oneTimeTearDown()
-        	
 
-### Running Tests
 
-1. **What CLASSPATH settings are needed to run JUnit?**
+### 运行测试
 
-    (Submitted by: Eric Armstrong)
+1. **运行 JUnit 需要哪些 CLASSPATH 设置？**
 
-    To run your JUnit tests, you'll need the following elemements in your CLASSPATH:
-        JUnit class files
-        Your class files, including your JUnit test classes
-        Libraries your class files depend on
+   要运行您的 JUnit 测试，您的 CLASSPATH 需要包含以下元素：
+        JUnit 类文件
+        您的类文件，包括 JUnit 测试类
+        您的类文件所依赖的库
 
-    If attempting to run your tests results in a NoClassDefFoundError, then something is missing from your CLASSPATH.
+   如果尝试运行测试导致 NoClassDefFoundError 错误，则可能是您的 CLASSPATH 缺少了某些内容。
 
-    Windows Example:
+   Windows 示例：
 
-    set CLASSPATH=%JUNIT_HOME%\junit.jar;c:\myproject\classes;c:\myproject\lib\something.jar
+        set CLASSPATH=%JUNIT_HOME%\junit.jar;c:\myproject\classes;c:\myproject\lib\something.jar
 
-    Unix (bash) Example:
+   Unix（bash）示例：
 
-    export CLASSPATH=$JUNIT_HOME/junit.jar:/myproject/classes:/myproject/lib/something.jar
+        export CLASSPATH=$JUNIT_HOME/junit.jar:/myproject/classes:/myproject/lib/something.jar
 
-2. **Why do I get a NoClassDefFoundError when trying to test JUnit or run the samples?**
+2. **在尝试测试 JUnit 或运行示例时为什么会出现 NoClassDefFoundError 错误？**
 
-    (Submitted by: J.B. Rainsberger and Jason Rogers)
+   最可能的原因是您的 CLASSPATH 中不包含 JUnit 安装目录。
 
-    Most likely your CLASSPATH doesn't include the JUnit installation directory.
+   有关更多指导，请参阅“运行 JUnit 需要哪些 CLASSPATH 设置？”。
 
-    Refer to "What CLASSPATH settings are needed to run JUnit?" for more guidance.
+   还可以考虑运行 WhichJunit 来打印运行和测试 JUnit 及其示例所需的 JUnit 类文件的绝对位置。
 
-    Also consider running WhichJunit to print the absolute location of the JUnit class files required to run and test JUnit and its samples.
+   如果 CLASSPATH 看起来很神秘，阅读此内容！
 
-    If the CLASSPATH seems mysterious, read this!
+3. **如何从命令窗口运行 JUnit？**
 
-3. **How do I run JUnit from my command window?**
+   - 设置您的 CLASSPATH
+   - 调用运行器：
 
-    (Submitted by: Eric Armstrong)
+        java org.junit.runner.JUnitCore <测试类名>
 
-        Set your CLASSPATH
+4. **如何使用 Ant 运行 JUnit？**
 
-        Invoke the runner:
-
-        java org.junit.runner.JUnitCore <test class name>
-
-4. **How do I run JUnit using Ant?**
-
-    (Submitted by: Eric Armstrong)
-
-        Define any necessary Ant properties:
-
+   - 定义所需的 Ant 属性：
 
         <property name="src" value="./src" />
         <property name="lib" value="./lib" />
@@ -780,8 +734,7 @@ Last modified on February 20, 2006
         <property name="test.class.name" value="com.xyz.MyTestSuite" />
         	  
 
-        Set up the CLASSPATH to be used by JUnit:
-
+   - 设置要由 JUnit 使用的 CLASSPATH：
 
         <path id="test.classpath">
           <pathelement location="${classes}" />
@@ -792,8 +745,7 @@ Last modified on February 20, 2006
         </path>
         	  
 
-        Define the Ant task for running JUnit:
-
+   - 定义用于运行 JUnit 的 Ant 任务：
 
         <target name="test">
           <junit fork="yes" haltonfailure="yes">
@@ -804,47 +756,52 @@ Last modified on February 20, 2006
         </target>
         	  
 
-        Run the test:
+   - 运行测试：
+   
         ant test
 
-    Refer to the JUnit Ant Task for more information.
+   有关更多信息，请参阅 JUnit Ant 任务。
 
-5. **How do I use Ant to create HTML test reports?**
+5. **如何使用Ant生成HTML测试报告？**
 
-    (Submitted by: Eric Armstrong and Steffen Gemkow)
+（由Eric Armstrong和Steffen Gemkow提交）
 
-        Ensure that Ant's optional.jar file is either in your CLASSPATH or exists in your $ANT_HOME/lib directory.
+确保Ant的optional.jar文件要么在您的CLASSPATH中，要么存在于$ANT_HOME/lib目录中。
 
-        Add an ANT property for the directory containing the HTML reports:
-        <property name="test.reports" value="./reports" />
+添加一个ANT属性，用于指定包含HTML报告的目录：
+```xml
+<property name="test.reports" value="./reports" />
+```
 
-        Define the Ant task for running JUnit and generating reports:
+定义运行JUnit和生成报告的Ant任务：
 
+```xml
+<target name="test-html">
+  <junit fork="yes" printsummary="no" haltonfailure="no">
+    <batchtest fork="yes" todir="${test.reports}" >
+      <fileset dir="${classes}">
+        <include name="**/*Test.class" />
+      </fileset>
+    </batchtest>
+    <formatter type="xml" />
+    <classpath refid="test.classpath" />
+  </junit>
 
-        <target name="test-html">
-          <junit fork="yes" printsummary="no" haltonfailure="no">
-            <batchtest fork="yes" todir="${test.reports}" >
-              <fileset dir="${classes}">
-                <include name="**/*Test.class" />
-              </fileset>
-            </batchtest>
-            <formatter type="xml" />
-            <classpath refid="test.classpath" />
-          </junit>
+  <junitreport todir="${test.reports}">
+    <fileset dir="${test.reports}">
+      <include name="TEST-*.xml" />
+    </fileset>
+    <report todir="${test.reports}" />
+  </junitreport>
+</target>
+```
 
-          <junitreport todir="${test.reports}">
-            <fileset dir="${test.reports}">
-              <include name="TEST-*.xml" />
-            </fileset>
-            <report todir="${test.reports}" />
-          </junitreport>
-        </target>
-        	  
+运行测试：
+```sh
+ant test-html
+```
 
-        Run the test:
-        ant test-html
-
-    Refer to the JUnit Ant Task for more information.
+有关更多信息，请参阅JUnit Ant任务。
 
 6. **How do I pass command-line arguments to a test execution?**
 

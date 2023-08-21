@@ -1,9 +1,10 @@
-JUnit provides overloaded assertion methods for all primitive types and Objects and arrays (of primitives or Objects).  The parameter order is expected value followed by actual value.  Optionally the first parameter can be a String message that is output on failure.
-There is a slightly different assertion, `assertThat` that has parameters of the optional failure message, the actual value, and a `Matcher` object.  Note that expected and actual are reversed compared to the other assert methods.
+JUnit提供了针对所有原始类型、对象和数组（包括原始类型或对象的数组）的重载断言方法。参数顺序是预期值，后跟实际值。首个参数可选，可以是在失败时输出的字符串消息。
 
-## Examples
+还有一个稍有不同的断言方法 `assertThat`，其参数为可选的失败消息、实际值和一个 `Matcher` 对象。请注意，与其他断言方法相比，预期值和实际值的顺序是相反的。
 
-A representative of each assert method is shown.
+## 示例
+
+以下示例展示了每个断言方法的代表性用法。
 
 ```java
 import static org.hamcrest.CoreMatchers.allOf;

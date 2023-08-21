@@ -1,24 +1,24 @@
-# Assumptions
+理想情况下，编写测试的开发人员可以控制可能导致测试失败的所有因素。如果这一开始不太可能，明确说明依赖关系通常可以改善设计。例如，如果在开发人员意图的不同区域设置下运行测试失败，可以通过显式地将区域设置传递给领域代码来修复它。
 
-Ideally, the developer writing a test has control of all of the forces that might cause a test to fail. If this isn't immediately possible, making dependencies explicit can often improve a design. 
-For example, if a test fails when run in a different locale than the developer intended, it can be fixed by explicitly passing a locale to the domain code.
+然而，有时这是不可取或不可能的。可以运行一个针对当前代码编写的测试，包括所有隐含的假设，或编写一个暴露已知缺陷的测试，这是很有用的。为了应对这些情况，JUnit 现在包括了表示“假设”的能力：
 
-However, sometimes this is not desirable or possible. 
-It's good to be able to run a test against the code as it is currently written, implicit assumptions and all, or to write a test that exposes a known bug. For these situations, JUnit now includes the ability to express "assumptions":
 ```java
-    import static org.junit.Assume.*
-    @Test public void filenameIncludesUsername() {
-        assumeThat(File.separatorChar, is('/'));
-        assertThat(new User("optimus").configFileName(), is("configfiles/optimus.cfg"));
-    }
+import static org.junit.Assume.*;
+@Test
+public void filenameIncludesUsername() {
+    assumeThat(File.separatorChar, is('/'));
+    assertThat(new User("optimus").configFileName(), is("configfiles/optimus.cfg"));
+}
 
-    @Test public void correctBehaviorWhenFilenameIsNull() {
-       assumeTrue(bugFixed("13356"));  // bugFixed is not included in JUnit
-       assertThat(parse(null), is(new NullDocument()));
-    }
+@Test
+public void correctBehaviorWhenFilenameIsNull() {
+   assumeTrue(bugFixed("13356"));  // bugFixed is not included in JUnit
+   assertThat(parse(null), is(new NullDocument()));
+}
 ```
-The default JUnit runner treats tests with failing assumptions as ignored. Custom runners may behave differently.
 
-We have included `assumeTrue` for convenience, but thanks to the inclusion of Hamcrest, we do not need to create `assumeEquals`, `assumeSame`, and other analogues to the `assert*` methods. All of those functionalities are subsumed in `assumeThat`, with the appropriate matcher.
+默认的 JUnit 运行器会将带有失败假设的测试视为已忽略。自定义运行器可能会有不同的行为。
 
-A failing assumption in a `@Before` or `@BeforeClass` method will have the same effect as a failing assumption in each `@Test` method of the class.
+为了方便起见，我们已经包含了 `assumeTrue`，但由于包含了 Hamcrest，我们不需要创建 `assumeEquals`、`assumeSame` 等类似于 `assert*` 方法的假设方法。所有这些功能都包含在了 `assumeThat` 中，使用相应的匹配器。
+
+在 `@Before` 或 `@BeforeClass` 方法中的失败假设将产生与在类的每个 `@Test` 方法中的失败假设相同的效果。

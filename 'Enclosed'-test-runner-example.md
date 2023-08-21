@@ -1,13 +1,13 @@
 # Enclosed TestRunner usage #
-Example of using ``Enclosed`` TestRunner.
+以下是使用 "Enclosed" TestRunner 的示例。
 
-We want to test this domain class; testing Equals, HashCode, Serializable, Comparable, and the Builders.   This can be simply done using the testhelpers from https://bitbucket.org/chas678/testhelpers
+我们希望测试这个领域类；测试 Equals、HashCode、Serializable、Comparable 和构建器。这可以通过使用来自 https://bitbucket.org/chas678/testhelpers 的测试帮助程序来简单完成。
 
-Usually we would need a subclass of each abstract test, however with the `Enclosed` runner, they can all be static inner classes of the same test case class.
+通常，我们需要每个抽象测试的子类，但是使用 "Enclosed" 运行器，它们可以都是同一个测试用例类的静态内部类。
 
-Here's the domain class to test.
+下面是要测试的领域类。
 
-# Class To Test #
+# 要测试的类 #
 
 ```java
 package abstractions.domain;
@@ -109,8 +109,9 @@ public class Address implements Serializable, Comparable<Address> {
 }
 ```
 
-# Tests #		
-And here are the test cases, implemented as inner classes, using the ``Enclosed`` runner:
+# 测试 #
+
+以下是作为内部类实现的测试用例，使用 "Enclosed" 运行器：
 
 ```java
 package abstractions.domain;

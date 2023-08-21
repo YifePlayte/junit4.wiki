@@ -1,4 +1,4 @@
-Welcome to the JUnit wiki!
+欢迎来到 JUnit Wiki！
 * [[Download and Install]]
 * [[Getting Started]]
 * Release Notes
@@ -14,33 +14,32 @@ Welcome to the JUnit wiki!
 * [Latest JUnit Questions on StackOverflow](https://stackoverflow.com/questions/tagged/junit)
 * [Latest JUnit API JavaDocs](http://junit.org/javadoc/latest/)
 
-##  JUnit Usage and Idioms
-* [[Assertions]] - your bread and butter for unit testing
-* [[Test Runners]] - how tests should be executed
-* [[Aggregating tests in Suites]] - how to combine multiple related tests into a test suite
-* [[Test Execution Order]] - specifying what order to run unit tests
-* [[Exception Testing]] - how to specify expected exceptions in unit tests
-* [[Matchers and assertThat]] - how to use Hamcrest matchers and more descriptive assertions
-* [[Ignoring Tests]] - how to disable test methods or classes
-* [[Timeout for Tests]] - how to specify maximum execution times for tests
-* [[Parameterized Tests]] - writing tests that can be executed multiple times with different parameter values
-* [[Assumptions with Assume]] - similar to assertions, but without making tests fail
-* [[Rules]] - stop extending abstract test classes and start writing test rules
-* [[Theories]] - write tests that are more like scientific experiments using randomly generated data
-* [[Test Fixtures]] - specify set up and clean up methods on a per-method and per-class basis
-* [[Categories]] - group your tests together for easier test filtering
-* [[Use with Maven]] - how to use JUnit with your Maven build
-* [[Use with Gradle]] - how to use JUnit with your Gradle build
-* [[Multithreaded code and Concurrency]] - basic ideas behind testing concurrent code
+## JUnit 使用和惯例
+* [[Assertions]] - 您的单元测试基础
+* [[Test Runners]] - 如何执行测试
+* [[Aggregating tests in Suites]] - 如何将多个相关测试合并为测试套件
+* [[Test Execution Order]] - 指定运行单元测试的顺序
+* [[Exception Testing]] - 如何在单元测试中指定预期异常
+* [[Matchers and assertThat]] - 如何使用 Hamcrest 匹配器和更具描述性的断言
+* [[Ignoring Tests]] - 如何禁用测试方法或类
+* [[Timeout for Tests]] - 如何指定测试的最长执行时间
+* [[Parameterized Tests]] - 编写可多次使用不同参数值执行的测试
+* [[Assumptions with Assume]] - 类似于断言，但不会导致测试失败
+* [[Rules]] - 停止扩展抽象测试类，开始编写测试规则
+* [[Theories]] - 使用随机生成的数据编写更类似科学实验的测试
+* [[Test Fixtures]] - 在每个方法和每个类上指定设置和清理方法
+* [[Categories]] - 将测试分组以便更轻松地进行测试过滤
+* [[Use with Maven]] - 如何在 Maven 构建中使用 JUnit
+* [[Use with Gradle]] - 如何在 Gradle 构建中使用 JUnit
+* [[Multithreaded code and Concurrency]] - 测试并发代码背后的基本思想
 * [[Java contract test helpers]]
 * [[Continuous Testing]]
 
-##  Third-party extensions
-
+## 第三方扩展
 * [[Custom Runners]]
-* [github.com/trajano/commons-testing for UtilityClassTestUtil](https://github.com/trajano/commons-testing) per #646
-* [System Rules](http://stefanbirkner.github.io/system-rules) – A collection of JUnit rules for testing code that uses java.lang.System.
-* [JUnit Toolbox](https://github.com/michaeltamm/junit-toolbox) – Provides runners for parallel testing, a `PoolingWait` class to ease asynchronous testing, and a `WildcardPatternSuite` which allow you to specify wildcard patterns instead of explicitly listing all classes when you create a suite class.
-* [junit-dataprovider](https://github.com/TNG/junit-dataprovider) – A TestNG like dataprovider (see [here](http://testng.org/doc/documentation-main.html#parameters-dataproviders)) runner for JUnit.
-* [junit-quickcheck](https://github.com/pholser/junit-quickcheck) – QuickCheck-style parameter suppliers for JUnit theories. Uses [junit.contrib's version of the theories machinery](https://github.com/junit-team/junit.contrib/tree/master/theories), which respects generics on theory parameters.
-* [JGiven](http://jgiven.org) - Behavior-Driven Development (BDD) for JUnit
+* [github.com/trajano/commons-testing 用于 UtilityClassTestUtil 的工具](https://github.com/trajano/commons-testing) 根据 #646
+* [System Rules](http://stefanbirkner.github.io/system-rules) – 用于测试使用 java.lang.System 的代码的一系列 JUnit 规则。
+* [JUnit Toolbox](https://github.com/michaeltamm/junit-toolbox) – 提供用于并行测试的运行器，一个 `PoolingWait` 类以简化异步测试，以及一个 `WildcardPatternSuite`，允许您在创建套件类时使用通配符模式而不是显式列出所有类。
+* [junit-dataprovider](https://github.com/TNG/junit-dataprovider) – 用于 JUnit 的类似 TestNG 的 dataprovider（参见[此处](http://testng.org/doc/documentation-main.html#parameters-dataproviders)）运行器。
+* [junit-quickcheck](https://github.com/pholser/junit-quickcheck) – QuickCheck 风格的参数供应商，适用于 JUnit 理论。使用 [junit.contrib 版本的理论机制](https://github.com/junit-team/junit.contrib/tree/master/theories)，该版本尊重理论参数上的泛型。
+* [JGiven](http://jgiven.org) - 面向 JUnit 的行为驱动开发（BDD）。

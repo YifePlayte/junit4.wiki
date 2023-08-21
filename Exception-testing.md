@@ -1,13 +1,8 @@
-How do you verify that code throws exceptions as expected?
-Verifying that code completes normally is important, but making sure the code behaves as expected in exceptional situations is vital too. For example:
-```java
-new ArrayList<Object>().get(0);
-```
-This code should throw an IndexOutOfBoundsException. There are multiple ways in JUnit to write a test to verify this behavior.
+您可以使用以下多种方法在JUnit中验证代码是否按预期抛出异常：
 
-### Using `assertThrows` Method
+### 使用 `assertThrows` 方法
 
-The method `assertThrows` has been added to the `Assert` class in version 4.13. With this method you can assert that a given function call (specified, for instance, as a lambda expression or method reference) results in a particular type of exception being thrown. In addition it returns the exception that was thrown, so that further assertions can be made (e.g. to verify that the message and cause are correct). Furthermore, you can make assertions on the state of a domain object after the exception has been thrown:
+在4.13版本中，已经在`Assert`类中添加了`assertThrows`方法。使用此方法，您可以断言给定的函数调用（例如，使用lambda表达式或方法引用指定）会导致抛出特定类型的异常。此外，它会返回被抛出的异常，以便进行进一步的断言（例如，验证消息和原因是否正确）。此外，您还可以在异常被抛出后对域对象的状态进行断言：
 
 ```java
 import static org.junit.Assert.assertEquals;
@@ -26,15 +21,17 @@ public void testExceptionAndState() {
       IndexOutOfBoundsException.class,
       () -> list.add(1, new Object()));
 
-  // assertions on the thrown exception
+  // 对被抛出的异常进行断言
   assertEquals("Index: 1, Size: 0", thrown.getMessage());
-  // assertions on the state of a domain object after the exception has been thrown
+  // 在异常被抛出后对域对象的状态进行断言
   assertTrue(list.isEmpty());
 }
 ```
 
-### Try/Catch Idiom
-If you project is not yet using JUnit 4.13 or your code base does not support lambdas, you can use the try/catch idiom which prevailed in JUnit 3.x:
+### 使用 Try/Catch 习惯用法
+
+如果您的项目尚未使用JUnit 4.13，或者您的代码库不支持lambda表达式，您可以使用在JUnit 3.x中流行的try/catch习惯用法：
+
 ```java
 @Test
 public void testExceptionMessage() {
@@ -42,31 +39,33 @@ public void testExceptionMessage() {
     
   try {
     list.get(0);
-    fail("Expected an IndexOutOfBoundsException to be thrown");
+    fail("预期会抛出 IndexOutOfBoundsException 异常");
   } catch (IndexOutOfBoundsException anIndexOutOfBoundsException) {
     assertThat(anIndexOutOfBoundsException.getMessage(), is("Index: 0, Size: 0"));
   }
 }
 ```
 
-Be aware that `fail()` throws an `AssertionError`, so you cannot use the above idiom to verify that a method call should throw an `AssertionError`.
+请注意，`fail()`会抛出`AssertionError`，因此您不能使用上述习惯用法来验证方法调用是否应该抛出`AssertionError`。
 
-## Specifying the expected annotation via the `@Test` annotation.
+### 通过在 `@Test` 注解中指定 `expected` 注解
 
-The `@Test` annotation has an optional parameter "`expected`" that takes as values subclasses of `Throwable`. If we wanted to verify that `ArrayList` throws the correct exception, we could write:
+`@Test` 注解有一个可选参数 "`expected`"，其值可以是`Throwable`的子类。如果我们想要验证`ArrayList`是否会抛出正确的异常，可以编写如下代码：
+
 ```java
 @Test(expected = IndexOutOfBoundsException.class) 
 public void empty() { 
   new ArrayList<Object>().get(0); 
 }
 ```
-The `expected` parameter should be used with care. The above test will pass if *any* code in the method throws `IndexOutOfBoundsException`. Using the method you also cannot test the value of the message in the exception, or the state of a domain object after the exception has been thrown.  
 
-For these reasons, the previous approaches are recommended.
+`expected` 参数应谨慎使用。上面的测试如果在方法中的*任何*代码抛出`IndexOutOfBoundsException`都将通过。使用该方法也不能测试异常中的消息值，或者在异常被抛出后域对象的状态。
 
-### ExpectedException Rule
+出于这些原因，建议使用前面的方法。
 
-Another way to test exceptions is the `ExpectedException` rule, but that approach has been deprecated in JUnit 4.13. This rule let you indicate not only what exception you are expecting, but also the exception message you are expecting:
+### ExpectedException 规则
+
+另一种测试异常的方法是 `ExpectedException` 规则，但在JUnit 4.13中已经被弃用。该规则允许您不仅指示您期望的异常是什么，还可以指定您期望的异常消息：
 
 ```java    
 @Rule
@@ -78,16 +77,17 @@ public void shouldTestExceptionMessage() throws IndexOutOfBoundsException {
  
   thrown.expect(IndexOutOfBoundsException.class);
   thrown.expectMessage("Index: 0, Size: 0");
-  list.get(0); // execution will never get past this line
+  list.get(0); // 执行永远不会超过此行
 }
 ``` 
-The expectMessage also lets you use Matchers, which gives you a bit more flexibility in your tests. An example:
+
+`expectMessage` 也允许您使用 Matchers，这在测试中更具灵活性。例如：
 
 ```java
 thrown.expectMessage(CoreMatchers.containsString("Size: 0"));
 ```
 
-Moreover, you can use Matchers to inspect the Exception, useful if it has embedded state you wish to verify.  For example
+此外，您可以使用 Matchers 检查异常，如果异常中有您希望验证的嵌入状态，则非常有用。例如：
 
 ```java
 import static org.hamcrest.Matchers.hasProperty;
@@ -124,6 +124,6 @@ public class TestExy {
 }
 
 ```
-For an expanded discussion of the `ExpectedException` rule, see this [blog post](http://baddotrobot.com/blog/2012/03/27/expecting-exception-with-junit-rule/index.html).
+有关 `ExpectedException` 规则的扩展讨论，请参阅这篇 [博客文章](http://baddotrobot.com/blog/2012/03/27/expecting-exception-with-junit-rule/index.html)。
 
-Do note that when the test calls the method under test that throws the exception, no code in the test after the method will execute (because the method under test is throwing the exception). This can lead to confusion, which is one of the reasons why `ExpectedException.none()` is deprecated.
+请注意，当测试调用抛出异常的方法时，方法下面的测试代码不会执行（因为被测试的方法正在抛出异常）。这可能会导致混淆，这也是为什么 `ExpectedException.none()` 已被弃用的原因之一。

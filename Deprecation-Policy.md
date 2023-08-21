@@ -1,6 +1,6 @@
-From version 4.12 on JUnit follows the principles of [semantic versioning](http://semver.org/). 
+从JUnit 4.12版本开始，JUnit遵循[语义化版本控制](http://semver.org/)的原则。
 
-## Guidelines
+## 准则
 
-- An existing API can be deprecated in both major and minor releases.
-- Deprecated APIs will only be removed in major releases and not before one year has passed since the release in which they were first deprecated.
+- 现有的API可以在主要版本和次要版本中被弃用。
+- 弃用的API只会在主要版本中被移除，而且要在首次弃用的发布后经过至少一年的时间。

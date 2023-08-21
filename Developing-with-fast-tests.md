@@ -1,1 +1,1 @@
-This page is deprecated.
+这个页面已经被弃用。
